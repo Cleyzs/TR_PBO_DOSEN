@@ -127,3 +127,161 @@ koneksi MySQL.
 
 **Jawab:** Karena isinya hanya konstanta dan method static. Membuat objek `new DatabaseConnection()`
 tidak berguna, jadi sengaja dilarang supaya tidak ada yang salah pakai.
+
+---
+
+## A2 - Login dan PasswordUtil
+
+### 11. Kenapa password tidak disimpan sebagai teks biasa?
+
+**Jawab:** Kalau database bocor, semua password langsung terbaca dan bisa dipakai di situs lain
+(banyak orang memakai password yang sama). Dengan hash, isi database tidak bisa dibalik menjadi
+password. PBKDF2 juga sengaja lambat (65.536 iterasi) supaya menebak jutaan kemungkinan password
+menjadi mahal.
+
+### 12. Apa fungsi salt, dan kenapa salt boleh disimpan?
+
+**Jawab:** Salt adalah angka acak yang dicampur ke password sebelum di-hash. Fungsinya supaya dua
+orang dengan password sama tetap menghasilkan hash berbeda, sehingga tabel hash siap pakai
+(rainbow table) tidak berguna. Salt bukan rahasia; yang rahasia hanya password. Salt harus
+disimpan supaya saat login kita bisa menghitung ulang hash dengan salt yang sama.
+
+### 13. Kenapa pesan error login selalu "Username atau password salah."?
+
+**Jawab:** Supaya penyerang tidak bisa membedakan "username tidak terdaftar" dan "password salah".
+Kalau pesannya berbeda, orang bisa mengumpulkan daftar username yang valid lebih dulu.
+
+### 14. Kenapa memakai `MessageDigest.isEqual`, bukan `String.equals`?
+
+**Jawab:** `String.equals` berhenti membandingkan pada karakter pertama yang berbeda, sehingga
+waktu eksekusinya berbeda tergantung berapa banyak karakter awal yang benar. Perbedaan waktu itu
+bisa dianalisis (timing attack). `MessageDigest.isEqual` membandingkan seluruh isi dengan waktu
+yang praktis tetap.
+
+---
+
+## A3 - Fakultas
+
+### 15. Kenapa model `Fakultas` punya dua constructor?
+
+**Jawab:** Satu untuk data yang dibaca dari database (sudah punya `fakultasId`), satu untuk data
+baru yang akan di-insert (id diisi otomatis oleh database). Dengan begitu tidak ada id palsu
+seperti `0` yang membingungkan.
+
+### 16. Kenapa `FakultasPanel` menyimpan `List<Fakultas>` di ViewModel, bukan di Panel?
+
+**Jawab:** Supaya View hanya mengurus tampilan. Saat `vm.getItems()` berubah, ViewModel memanggil
+`firePropertyChange("items", ...)`, lalu Panel mengisi ulang tabel. Panel tidak perlu tahu dari
+mana datanya datang.
+
+### 17. Kenapa hasil CRUD ditampilkan di `JLabel`, bukan `JOptionPane`?
+
+**Jawab:** CRUD dilakukan berulang kali; dialog sukses akan mengganggu. `JOptionPane` hanya dipakai
+untuk konfirmasi hapus dan error koneksi yang perlu perhatian penuh.
+
+---
+
+## A4 - Program Studi
+
+### 18. Kenapa `ProdiDAO.findAll` memakai JOIN, bukan menyimpan nama fakultas di tabel prodi?
+
+**Jawab:** Nama fakultas sudah ada di tabel `fakultas`. Kalau disimpan lagi di `prodi`, terjadi
+duplikasi data dan bisa tidak sinkron saat nama fakultas diubah (melanggar 3NF). JOIN membuat
+nama fakultas selalu mengikuti data terbaru.
+
+### 19. Kenapa combo fakultas memakai `ComboItem`?
+
+**Jawab:** Combo perlu menampilkan teks yang enak dibaca ("Fakultas Teknologi Informasi") tetapi
+menyimpan id angka (`fakultas_id`). `ComboItem` menyimpan `id` dan `label` sekaligus, jadi View
+tidak perlu mem-parsing teks atau melakukan query tambahan.
+
+### 20. Apa yang terjadi kalau prodi dihapus padahal masih dipakai mahasiswa?
+
+**Jawab:** Database menolak karena ada foreign key (SQLState 23000). `DialogUtil.translateSql`
+mengubahnya menjadi pesan "Operasi ditolak database ..." dengan petunjuk yang diberikan ViewModel,
+bukan menampilkan stack trace.
+
+---
+
+## A5 - Periode
+
+### 21. Kenapa `setAktif` harus memakai transaksi?
+
+**Jawab:** Prosesnya dua langkah: matikan semua periode, lalu nyalakan satu. Tanpa transaksi, ada
+saat semua periode bernilai tidak aktif. Kalau aplikasi mati di tengah proses, tidak ada periode
+aktif sama sekali. Transaksi membuat dua langkah itu terlihat sebagai satu perubahan utuh.
+
+### 22. Kenapa harus `rollback` kalau id periode tidak ditemukan?
+
+**Jawab:** Karena langkah "matikan semua" sudah dijalankan. Kalau tidak di-rollback, memilih id yang
+salah justru mematikan periode yang sedang aktif dan tidak menyalakan apa pun. Setelah rollback,
+kondisi database kembali seperti sebelum pemanggilan.
+
+### 23. Kenapa insert periode selalu `aktif = 0`?
+
+**Jawab:** Supaya hanya ada satu jalur yang boleh mengubah status aktif, yaitu `setAktif`. Kalau
+insert bisa langsung aktif, dua operasi berbeda bisa membuat dua periode aktif sekaligus.
+
+---
+
+## A6 - Ruang
+
+### 24. Kenapa `kode_ruang` diubah ke huruf besar?
+
+**Jawab:** Supaya `fti455` dan `FTI455` dianggap ruangan yang sama. Kalau tidak diseragamkan,
+database bisa menyimpan dua baris untuk ruangan yang sama.
+
+### 25. Kenapa kode ruang tidak bisa diubah saat mode Ubah?
+
+**Jawab:** `kode_ruang` adalah primary key dan dipakai sebagai foreign key oleh tabel `kelas`.
+Mengubahnya berarti harus mengubah semua baris yang mengacu ke situ. Karena itu aplikasi hanya
+mengizinkan perubahan kapasitas; kode hanya bisa dihapus lalu dibuat ulang kalau memang perlu.
+
+---
+
+## A7 - Pengelolaan Akun
+
+### 26. Kenapa `nim` dan `kode_dosen` harus `null` untuk role yang tidak memakai?
+
+**Jawab:** Supaya data tidak ambigu. Admin tidak punya NIM, mahasiswa tidak punya kode dosen.
+Kalau dibiarkan terisi, laporan dan pengecekan role bisa salah. `UserDAO` menyimpan string kosong
+sebagai `NULL`.
+
+### 27. Kenapa akun yang sedang login tidak boleh dihapus?
+
+**Jawab:** Supaya sesi yang sedang berjalan tidak menunjuk ke akun yang sudah tidak ada. Kalau
+dihapus, operasi berikutnya yang memakai `Session.getUserId()` bisa gagal atau, lebih buruk,
+menghapus data milik id yang sama di tabel lain. Aturan ini dicek di `UserViewModel`.
+
+### 28. Kenapa password tidak ditampilkan di tabel akun?
+
+**Jawab:** Tabel hanya menampilkan data yang perlu dilihat admin. Hash password tidak berguna untuk
+ditampilkan dan menambah risiko terbaca orang lain. Kolom password hanya dipakai saat menambah
+akun atau mereset password.
+
+---
+
+## A8 - Portal Mahasiswa
+
+### 29. Kenapa NIM diambil dari `Session`, bukan dari parameter atau field?
+
+**Jawab:** Supaya mahasiswa tidak bisa melihat data mahasiswa lain hanya dengan mengganti NIM.
+`Session.getNim()` diisi saat login dari tabel `users` dan tidak bisa diubah dari Panel.
+
+### 30. Bagaimana status "Sudah"/"Belum" dihitung?
+
+**Jawab:** Dengan `LEFT JOIN pengumpulan_tugas` pada `tugas_id` dan `krs_id` milik mahasiswa.
+Kalau tidak ada baris pengumpulan, `pengumpulan_id` bernilai `NULL` dan `CASE` menghasilkan
+"Belum"; kalau ada, hasilnya "Sudah".
+
+### 31. Kenapa memakai `INSERT ... ON DUPLICATE KEY UPDATE`?
+
+**Jawab:** Supaya mahasiswa boleh mengumpulkan ulang sebelum batas waktu. Kalau memakai `INSERT`
+biasa, pengumpulan kedua akan gagal karena kombinasi `tugas_id` + `krs_id` sudah ada. Dengan
+`ON DUPLICATE KEY UPDATE`, jawaban dan waktu kumpul diperbarui.
+
+### 32. Bagaimana tugas yang sudah lewat batas ditolak?
+
+**Jawab:** `PortalDAO.kumpulkanTugas` membaca `batas_kumpul` lebih dulu, lalu membandingkannya
+dengan `LocalDateTime.now()`. Kalau sudah lewat, dilempar `IllegalStateException` dengan pesan
+"Batas pengumpulan sudah lewat." dan tidak ada data yang disimpan.

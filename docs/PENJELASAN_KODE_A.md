@@ -347,3 +347,236 @@ Atau lewat NetBeans: buka folder proyek, klik kanan → **Run** (main class `sia
 
 **Prasyarat:** MySQL/MariaDB menyala di port 3306 dan database `siasat_db` sudah diimpor dari
 `sql/siasat_db_v2.sql` (21 tabel, 3 akun contoh).
+
+---
+
+# A2 — Login
+
+### `PasswordUtil.hash` dan `verify`
+
+`hash(plain)`:
+1. Buat salt acak 16 byte dengan `SecureRandom`.
+2. Hitung PBKDF2 dengan `SecretKeyFactory` + `PBEKeySpec(plain.toCharArray(), salt, 65536, 256)`.
+3. Kembalikan `pbkdf2$65536$<salt base64>$<hash base64>`.
+
+`verify(plain, stored)`:
+1. `stored.split("\\$")` harus menghasilkan 4 bagian dan bagian pertama `pbkdf2`.
+2. Ambil iterasi, salt, dan hash target dari string.
+3. Hitung ulang hash dari password yang diketik dengan salt dan iterasi yang sama.
+4. Bandingkan dengan `MessageDigest.isEqual` (perbandingan waktu tetap, bukan `String.equals`).
+5. Format rusak → `return false`, bukan exception, supaya login tetap menampilkan pesan biasa.
+
+**Kenapa salt disimpan di string?** Supaya verifikasi bisa memakai salt yang sama. Salt bukan
+rahasia; yang rahasia hanya password. Tanpa salt, dua akun dengan password sama punya hash sama,
+dan penyerang bisa memakai tabel hash siap pakai.
+
+**Kenapa `MessageDigest.isEqual`?** `String.equals` berhenti di karakter pertama yang beda, jadi
+waktu eksekusinya membocorkan seberapa banyak karakter yang sudah benar (timing attack).
+
+### `UserDAO`
+
+| Method | Query |
+|---|---|
+| `findByUsername` | `SELECT ... FROM users WHERE username = ?` |
+| `findAll` | urut `user_id` |
+| `insert` | password_hash sudah berupa hash; `nim`/`kode_dosen` kosong → `setNull` |
+| `update` | username, role, nim, kode_dosen (password tidak diubah) |
+| `updatePassword` | hanya `password_hash` |
+| `delete` | hapus akun |
+| `findMahasiswaOptions` | `nim, nama` → `ComboItem(nim, "nim - nama")` |
+| `findDosenOptions` | `kode_dosen, nama` → `ComboItem(kode, "kode - nama")` |
+
+### `LoginViewModel.login`
+
+1. `Validator.requireNotBlank` untuk username dan password; gagal → "Username dan password wajib diisi."
+2. `userDao.findByUsername`.
+3. Kalau `null` **atau** `verify` gagal → "Username atau password salah." (pesan sama untuk dua kasus,
+   supaya orang tidak bisa menebak username mana yang terdaftar).
+4. Berhasil → `Session.login(...)` dengan data dari tabel.
+
+### `LoginFrame`
+
+Komponen: `txtUsername`, `pwdPassword`, `btnLogin`, `lblPesan`. Enter di password = klik Login
+(`getRootPane().setDefaultButton`). Kalau login gagal, password dikosongkan dan fokus kembali ke
+field password.
+
+---
+
+# A3 — Fakultas (pola acuan untuk modul berikutnya)
+
+Urutan yang selalu diulang: **model → DAO → ViewModel → Panel**.
+
+**Model `Fakultas`** hanya dua field: `fakultasId`, `nama`. Dua constructor: satu untuk data dari
+database (membawa id), satu untuk data baru (tanpa id).
+
+**DAO `FakultasDAO`** empat method: `findAll`, `insert`, `update`, `delete`. Semua mengembalikan
+`int` untuk insert/update/delete, sesuai kontrak `EnrollmentDAO` di praktikum.
+
+**ViewModel `FakultasViewModel`**:
+
+| Method | Yang dilakukan |
+|---|---|
+| `load()` | `dao.findAll()` → simpan ke `items` → `firePropertyChange("items", ...)` |
+| `save(nama)` | validasi → `dao.insert` → pesan sukses → `load()` |
+| `update(id, nama)` | validasi → `dao.update`; 0 baris → "Data tidak ditemukan." |
+| `delete(id)` | `dao.delete`; 0 baris → "Data tidak ditemukan." |
+
+Validasi memakai `Validator` sehingga pesannya otomatis: "Nama fakultas wajib diisi.",
+"Nama fakultas maksimal 100 karakter.", "ID fakultas harus berupa angka."
+
+**Panel `FakultasPanel`**:
+- `txtId` nonaktif (hanya menampilkan id baris terpilih)
+- `txtNama` untuk input
+- `tableModel` dari `DefaultTableModel` yang `isCellEditable` dikembalikan `false` (sel tidak bisa diedit)
+- Klik baris tabel → isi form (`ListSelectionListener`)
+- Tombol Tambah/Ubah/Hapus/Bersihkan memanggil ViewModel
+- `lblStatus` menampilkan `vm.getMessage()`, merah kalau `vm.isError()`
+
+**Kenapa `lblStatus` bukan `JOptionPane` untuk setiap hasil?** Karena operasi CRUD sering dilakukan
+berulang; dialog akan mengganggu. Dialog hanya dipakai untuk konfirmasi hapus dan error koneksi.
+
+---
+
+# A4 — Program Studi
+
+Perbedaan penting dari Fakultas: Prodi punya **foreign key** ke fakultas.
+
+- `ProdiDAO.findAll` memakai `JOIN fakultas` dan mengembalikan `nama_fakultas` sebagai kolom tambahan.
+  Jadi tabel bisa menampilkan nama fakultas, bukan angka `fakultas_id`.
+- `findFakultasOptions` mengisi combo: `ComboItem(String.valueOf(fakultas_id), nama)`.
+- `ProdiViewModel.bacaFakultasId` mengubah id dari combo (String) menjadi `int`, dan menolak string
+  kosong dengan pesan "Fakultas wajib dipilih."
+
+**Kenapa `namaFakultas` tidak disimpan?** Karena sudah ada di tabel `fakultas`. Menyimpannya lagi
+berarti data ganda dan bisa tidak sinkron (melanggar 3NF).
+
+**Hapus prodi yang masih dipakai mahasiswa** → database menolak dengan SQLState 23000 →
+`DialogUtil.translateSql(e, "Prodi masih dipakai mahasiswa.")` → pesan ramah, bukan stack trace.
+
+---
+
+# A5 — Periode (transaksi)
+
+Bagian tersulit di modul A, karena harus menjaga **tepat satu periode aktif**.
+
+`PeriodeDAO.setAktif(int)`:
+
+```java
+conn.setAutoCommit(false);
+UPDATE periode SET aktif = 0;                  // matikan semua
+UPDATE periode SET aktif = 1 WHERE periode_id = ?;   // nyalakan satu
+if (baris == 0) { conn.rollback(); throw new SQLException("Periode tidak ditemukan."); }
+conn.commit();
+// catch: rollback;  finally: setAutoCommit(true) + close
+```
+
+**Kenapa harus transaksi?** Kalau dua `UPDATE` dijalankan tanpa transaksi, ada saat di mana semua
+periode bernilai 0. Kalau proses mati di tengah, aplikasi kehilangan periode aktif dan KST tidak
+bisa dipakai. Dengan transaksi, keadaan itu tidak pernah terlihat oleh pengguna lain.
+
+**Kenapa rollback kalau id tidak ada?** Supaya "matikan semua" juga dibatalkan. Tanpa rollback,
+memilih periode yang salah akan mematikan periode yang sedang aktif dan tidak menyalakan apa pun.
+
+**Insert selalu `aktif = 0`.** Periode aktif hanya boleh diatur lewat `setAktif`, supaya tidak ada
+dua jalur yang bisa membuat dua periode aktif sekaligus.
+
+**Validasi tahun ajaran:** harus cocok `\d{4}-\d{4}` **dan** tahun kedua = tahun pertama + 1.
+Jadi `2026-2027` diterima, `2026-2028` ditolak.
+
+**Tanggal registrasi boleh kosong.** Kalau diisi, formatnya `yyyy-MM-dd HH:mm` dan
+`reg_selesai` tidak boleh sebelum `reg_mulai`.
+
+---
+
+# A6 — Ruang
+
+Beda dari modul lain: `kode_ruang` adalah **primary key bertipe teks**, bukan auto increment.
+
+- Kode disimpan dalam huruf besar (`toUpperCase`) supaya `fti455` dan `FTI455` dianggap sama.
+- `update` hanya mengubah `kapasitas`; kode tidak boleh diubah karena dipakai sebagai kunci.
+- Di Panel, saat baris dipilih `txtKodeRuang.setEditable(false)`, dan aktif lagi setelah Bersihkan.
+- Kode duplikat → SQLState 23000 → pesan ramah.
+- Hapus ruang yang dipakai kelas → SQLState 23000 → "Ruang masih dipakai jadwal kuliah."
+
+---
+
+# A7 — Pengelolaan Akun
+
+`UserViewModel` memakai `User` dan `UserDAO` dari A2, ditambah aturan per role:
+
+| Role | nim | kode_dosen |
+|---|---|---|
+| admin | null (diabaikan) | null (diabaikan) |
+| dosen | null | wajib |
+| mahasiswa | wajib | null |
+
+Aturan lain:
+- Username 3–50 karakter.
+- Password minimal 6 karakter (saat tambah dan reset).
+- Password selalu di-hash dengan `PasswordUtil.hash` sebelum masuk `UserDAO`.
+- Akun yang sedang login tidak boleh dihapus: `id == Session.getUserId()` → ditolak.
+- Tabel **tidak menampilkan** `password_hash`.
+
+`UserPanel` mengaktifkan/menonaktifkan `cmbNim` dan `cmbKodeDosen` sesuai role yang dipilih.
+Saat baris tabel diklik, field password selalu dikosongkan — password tidak pernah dibaca dari tabel.
+
+---
+
+# A8 — Portal Mahasiswa
+
+Semua query ada di `PortalDAO` milik A sendiri, memakai array `String[]` sederhana. Jadi Portal
+Mahasiswa tidak bergantung pada model milik B atau C.
+
+`findKst(nim)` mengembalikan 11 kolom: tahun ajaran, semester, kode MK, nama MK, SKS, huruf kelas,
+nama dosen, hari, jam, ruang, nilai huruf. Query memakai JOIN ke `krs`, `kelas`, `matakuliah`,
+`dosen`, `periode`.
+
+`findTugas(nim)` mengembalikan 7 kolom. Status dihitung dengan `LEFT JOIN pengumpulan_tugas`:
+`CASE WHEN pt.pengumpulan_id IS NULL THEN 'Belum' ELSE 'Sudah' END`.
+
+`kumpulkanTugas(nim, tugasId, jawaban)`:
+1. Cari `krs_id` milik nim pada kelas tugas itu. Tidak ada → `IllegalStateException("Anda bukan peserta kelas ini.")`.
+2. Kalau `LocalDateTime.now()` melewati `batas_kumpul` → `IllegalStateException("Batas pengumpulan sudah lewat.")`.
+3. `INSERT ... ON DUPLICATE KEY UPDATE jawaban = VALUES(jawaban), tgl_kumpul = NOW()` — jadi
+   mengumpulkan ulang memperbarui jawaban, bukan error duplikat.
+
+**Kenapa NIM dari `Session`, bukan parameter?** Supaya mahasiswa tidak bisa mengganti NIM di URL
+atau field dan melihat data orang lain. `Session.getNim()` diisi saat login dan tidak bisa diubah
+dari Panel.
+
+Panel memakai `JTabbedPane` tiga tab: KST, Tugas (dengan `txaJawaban` + `btnKumpulkan`), dan Nilai
+(tab Nilai memakai data KST yang sama, hanya kolom yang dipilih berbeda).
+
+---
+
+# A9 — Pemeriksaan pemisahan lapisan
+
+Perintah yang dipakai dan hasilnya:
+
+```powershell
+Select-String -Path src\main\java\siakad\dao\*.java      -Pattern 'javax\.swing'
+Select-String -Path src\main\java\siakad\viewmodel\*.java -Pattern 'javax\.swing'
+Select-String -Path src\main\java\siakad\view\*.java      -Pattern 'SELECT'
+```
+
+Hasil: **0, 0, 0**. Artinya:
+
+- `dao` dan `viewmodel` tidak tahu apa-apa soal Swing, sehingga bisa diuji lewat terminal
+  (`siakad.dev.DevUjiA`) tanpa membuka jendela.
+- `view` tidak berisi SQL, sehingga tidak ada query yang tersebar di kode tampilan.
+
+Pemeriksaan tambahan: tidak ada `System.out` di `dao`, `viewmodel`, maupun `view`. Semua pesan
+ke pengguna melewati `BaseViewModel.setMessage` dan ditampilkan di `JLabel` status atau `JOptionPane`.
+
+**Alur satu arah yang bisa dijelaskan saat responsi:**
+
+```
+View (Swing)  ->  ViewModel (validasi + aturan)  ->  DAO (SQL + PreparedStatement)  ->  Database
+     ^                    |
+     |                    +-- setMessage / firePropertyChange
+     +------------------------- PropertyChangeListener
+```
+
+View tidak pernah memanggil DAO langsung, dan DAO tidak pernah memanggil ViewModel. Satu-satunya
+jalur balik adalah `PropertyChangeListener` di View yang membaca `getItems()`, `getMessage()`,
+dan `isError()` dari ViewModel.
