@@ -285,3 +285,34 @@ biasa, pengumpulan kedua akan gagal karena kombinasi `tugas_id` + `krs_id` sudah
 **Jawab:** `PortalDAO.kumpulkanTugas` membaca `batas_kumpul` lebih dulu, lalu membandingkannya
 dengan `LocalDateTime.now()`. Kalau sudah lewat, dilempar `IllegalStateException` dengan pesan
 "Batas pengumpulan sudah lewat." dan tidak ada data yang disimpan.
+
+---
+
+## A10 - Form Editor NetBeans
+
+### 33. Kenapa setiap view sekarang punya file .form?
+
+**Jawab:** File .form adalah tempat NetBeans menyimpan desain (posisi komponen,
+ukuran, properti, model tabel). Tanpa file itu, NetBeans menganggap class ditulis
+manual dan tab Design tidak bisa dibuka. File .java dan .form harus punya nama
+dasar yang sama dan berada di folder yang sama.
+
+### 34. Apa itu initComponents() dan penanda GEN-BEGIN?
+
+**Jawab:** initComponents() adalah method yang dibuat otomatis oleh Form Editor untuk
+membuat dan menata semua komponen. Penanda //GEN-BEGIN:initComponents dan
+//GEN-END:initComponents membatasi bagian yang boleh ditulis ulang NetBeans. Kode di
+luar penanda itu aman dari regenerasi.
+
+### 35. Kenapa listener dan pemanggilan ViewModel tidak ditaruh di initComponents()?
+
+**Jawab:** Karena isi initComponents() akan ditimpa setiap kali desain disimpan.
+Listener, pengisian model tabel, dan pemanggilan m.load() diletakkan di constructor
+setelah initComponents(), jadi tidak hilang saat desain diubah.
+
+### 36. Apakah pemisahan lapisan masih sama setelah pakai Form Editor?
+
+**Jawab:** Ya. Form Editor hanya mengubah cara komponen dibuat. View tetap hanya
+memanggil ViewModel, ViewModel tetap tidak mengimpor Swing, dan DAO tetap satu-satunya
+tempat SQL. Pemeriksaan cepat: javax.swing di dao = 0, di iewmodel = 0, dan
+kata SELECT di iew = 0.

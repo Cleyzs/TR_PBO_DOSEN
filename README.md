@@ -109,6 +109,11 @@ src/main/java/siakad/
   dev/        launcher untuk uji tanpa GUI
 ```
 
+Delapan view milik Anggota A (`LoginFrame`, `MainFrame`, `FakultasPanel`, `ProdiPanel`,
+`PeriodePanel`, `RuangPanel`, `UserPanel`, `PortalMahasiswaPanel`) memakai **Form Editor
+NetBeans**. Setiap file Java punya pasangan `.form`; desain dibuka lewat tab **Design**.
+Panel milik B dan C belum diubah (satu file satu pemilik).
+
 ## Pembagian kerja
 
 | Anggota | Modul |

@@ -580,3 +580,53 @@ View (Swing)  ->  ViewModel (validasi + aturan)  ->  DAO (SQL + PreparedStatemen
 View tidak pernah memanggil DAO langsung, dan DAO tidak pernah memanggil ViewModel. Satu-satunya
 jalur balik adalah `PropertyChangeListener` di View yang membaca `getItems()`, `getMessage()`,
 dan `isError()` dari ViewModel.
+
+---
+
+## A10 - Konversi view ke NetBeans Form Editor
+
+Mulai langkah ini, delapan view milik Anggota A dibuat dengan **Form Editor NetBeans**
+(tab Design). Setiap file Java sekarang punya pasangan file .form:
+
+| View | Jenis form |
+|---|---|
+| LoginFrame | JFrame |
+| MainFrame | JFrame |
+| FakultasPanel | JPanel |
+| ProdiPanel | JPanel |
+| PeriodePanel | JPanel |
+| RuangPanel | JPanel |
+| UserPanel | JPanel |
+| PortalMahasiswaPanel | JPanel |
+
+**Apa yang berubah?**
+
+- Pembuatan komponen dipindah ke `initComponents()` yang ditandai
+  `//GEN-BEGIN:initComponents` dan `//GEN-END:initComponents`. Blok ini di-generate
+  oleh Form Editor, jadi jangan diedit manual.
+- Deklarasi field komponen ada di blok `//GEN-BEGIN:variables`, tanpa `new`.
+  Objeknya dibuat di dalam `initComponents()`.
+- File `.form` menyimpan desain dalam XML (layout GroupLayout, properti komponen,
+  model tabel, isi combo box). File inilah yang dibaca tab Design.
+
+**Apa yang TIDAK berubah?**
+
+- Nama class, nama package, nama method, dan teks pesan tetap sama.
+- Logika tetap di luar blok generated: constructor memanggil `initComponents()` lalu
+  memasang listener, mengisi model tabel, dan memanggil ViewModel.
+- View tetap tidak berisi SQL, ViewModel tetap tidak mengimpor Swing, DAO tetap tidak
+  mengimpor Swing.
+
+**Kenapa model tabel di-set ulang di constructor?**
+
+Form Editor hanya bisa membuat `DefaultTableModel` biasa. Supaya sel tidak bisa diedit,
+constructor mengganti model itu dengan `DefaultTableModel` anonim yang
+`isCellEditable`-nya mengembalikan `false`. Ini bukan pelanggaran lapisan karena
+masih murni urusan tampilan.
+
+**Cara membuka desain:** klik kanan file Java, pilih **Open**, lalu klik tab **Design**
+di atas editor. Kalau tab Design tidak muncul, berarti file `.form` tidak ikut
+terkompilasi atau namanya tidak sama dengan file Java.
+
+**Catatan untuk tim:** panel milik Anggota B dan C belum diubah, karena aturannya satu
+file satu pemilik. Pola yang dipakai di sini bisa ditiru oleh mereka.
