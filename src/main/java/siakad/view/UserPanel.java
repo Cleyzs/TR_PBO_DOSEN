@@ -1,20 +1,8 @@
 package siakad.view;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import javax.swing.BorderFactory;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import siakad.model.User;
@@ -25,32 +13,22 @@ import siakad.viewmodel.UserViewModel;
 /**
  * Layar Pengelolaan Akun.
  *
- * Password hanya diisi saat menambah akun atau mereset password; kolom
- * password tidak pernah ditampilkan di tabel.
+ * Komponen dibuat lewat Form Editor (tab Design). Password hanya diisi saat
+ * menambah akun atau mereset password; kolom password tidak pernah
+ * ditampilkan di tabel.
  */
-public class UserPanel extends JPanel {
+public class UserPanel extends javax.swing.JPanel {
 
-    private final JTextField txtId = new JTextField(6);
-    private final JTextField txtUsername = new JTextField(20);
-    private final JPasswordField pwdPassword = new JPasswordField(20);
-    private final JComboBox<String> cmbRole = new JComboBox<>(new String[]{"admin", "dosen", "mahasiswa"});
-    private final JComboBox<ComboItem> cmbNim = new JComboBox<>();
-    private final JComboBox<ComboItem> cmbKodeDosen = new JComboBox<>();
-    private final JButton btnResetPassword = new JButton("Reset Password");
-    private final DefaultTableModel tableModel;
-    private final JTable tblData;
-    private final JButton btnTambah = new JButton("Tambah");
-    private final JButton btnUbah = new JButton("Ubah");
-    private final JButton btnHapus = new JButton("Hapus");
-    private final JButton btnBersihkan = new JButton("Bersihkan");
-    private final JLabel lblStatus = new JLabel(" ");
     private final UserViewModel vm = new UserViewModel();
+    private final DefaultTableModel tableModel;
 
+    /**
+     * Creates new form UserPanel
+     */
     public UserPanel() {
-        setLayout(new BorderLayout(0, 8));
-        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        initComponents();
 
-        txtId.setEditable(false);
+        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
         tableModel = new DefaultTableModel(
                 new Object[]{"ID", "Username", "Role", "NIM", "Kode Dosen"}, 0) {
@@ -59,101 +37,18 @@ public class UserPanel extends JPanel {
                 return false;
             }
         };
-        tblData = new JTable(tableModel);
+        tblData.setModel(tableModel);
         tblData.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tblData.getTableHeader().setReorderingAllowed(false);
 
-        add(buatForm(), BorderLayout.NORTH);
-        add(new JScrollPane(tblData), BorderLayout.CENTER);
-        add(lblStatus, BorderLayout.SOUTH);
+        isiCombo();
+        aturComboSesuaiRole();
 
         tblData.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 isiFormDariBarisTerpilih();
             }
         });
-
-        vm.addPropertyChangeListener(evt -> {
-            if ("items".equals(evt.getPropertyName())) {
-                refreshTable();
-            }
-            if ("message".equals(evt.getPropertyName())) {
-                tampilkanPesan();
-            }
-        });
-
-        isiCombo();
-        aturComboSesuaiRole();
-        vm.load();
-    }
-
-    private JPanel buatForm() {
-        JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBorder(BorderFactory.createTitledBorder("Data Akun"));
-
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(4, 4, 4, 4);
-        gbc.anchor = GridBagConstraints.WEST;
-
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        panel.add(new JLabel("ID"), gbc);
-        gbc.gridx = 1;
-        panel.add(txtId, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        panel.add(new JLabel("Username"), gbc);
-        gbc.gridx = 1;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.weightx = 1.0;
-        panel.add(txtUsername, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 2;
-        gbc.weightx = 0;
-        gbc.fill = GridBagConstraints.NONE;
-        panel.add(new JLabel("Password"), gbc);
-        gbc.gridx = 1;
-        panel.add(pwdPassword, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 3;
-        panel.add(new JLabel("Role"), gbc);
-        gbc.gridx = 1;
-        panel.add(cmbRole, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 4;
-        panel.add(new JLabel("NIM"), gbc);
-        gbc.gridx = 1;
-        panel.add(cmbNim, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 5;
-        panel.add(new JLabel("Kode Dosen"), gbc);
-        gbc.gridx = 1;
-        panel.add(cmbKodeDosen, gbc);
-
-        JLabel lblPetunjuk = new JLabel(
-                "Password hanya dipakai saat Tambah atau Reset. Saat Ubah, password tidak diubah.");
-        lblPetunjuk.setForeground(new Color(0x666666));
-        gbc.gridx = 1;
-        gbc.gridy = 6;
-        panel.add(lblPetunjuk, gbc);
-
-        JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-        panelTombol.add(btnTambah);
-        panelTombol.add(btnUbah);
-        panelTombol.add(btnHapus);
-        panelTombol.add(btnResetPassword);
-        panelTombol.add(btnBersihkan);
-
-        gbc.gridx = 0;
-        gbc.gridy = 7;
-        gbc.gridwidth = 2;
-        panel.add(panelTombol, gbc);
-
         cmbRole.addActionListener(e -> aturComboSesuaiRole());
 
         btnTambah.addActionListener(e -> {
@@ -176,7 +71,16 @@ public class UserPanel extends JPanel {
         });
         btnBersihkan.addActionListener(e -> bersihkanForm());
 
-        return panel;
+        vm.addPropertyChangeListener(evt -> {
+            if ("items".equals(evt.getPropertyName())) {
+                refreshTable();
+            }
+            if ("message".equals(evt.getPropertyName())) {
+                tampilkanPesan();
+            }
+        });
+
+        vm.load();
     }
 
     private void isiCombo() {
@@ -197,7 +101,7 @@ public class UserPanel extends JPanel {
         cmbKodeDosen.setEnabled(dosen);
     }
 
-    private String idTerpilih(JComboBox<ComboItem> combo) {
+    private String idTerpilih(JComboBox combo) {
         ComboItem item = (ComboItem) combo.getSelectedItem();
         return item == null ? "" : item.getId();
     }
@@ -232,12 +136,13 @@ public class UserPanel extends JPanel {
         aturComboSesuaiRole();
     }
 
-    private void pilihCombo(JComboBox<ComboItem> combo, String id) {
+    private void pilihCombo(JComboBox combo, String id) {
         if (id == null) {
             return;
         }
         for (int i = 0; i < combo.getItemCount(); i++) {
-            if (id.equals(combo.getItemAt(i).getId())) {
+            ComboItem item = (ComboItem) combo.getItemAt(i);
+            if (id.equals(item.getId())) {
                 combo.setSelectedIndex(i);
                 return;
             }
@@ -264,4 +169,183 @@ public class UserPanel extends JPanel {
         lblStatus.setText(vm.getMessage());
         lblStatus.setForeground(vm.isError() ? Color.RED : new Color(0x2E7D32));
     }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        lblId = new javax.swing.JLabel();
+        txtId = new javax.swing.JTextField();
+        lblUsername = new javax.swing.JLabel();
+        txtUsername = new javax.swing.JTextField();
+        lblPassword = new javax.swing.JLabel();
+        pwdPassword = new javax.swing.JPasswordField();
+        lblRole = new javax.swing.JLabel();
+        cmbRole = new javax.swing.JComboBox<>();
+        lblNim = new javax.swing.JLabel();
+        cmbNim = new javax.swing.JComboBox<>();
+        lblKodeDosen = new javax.swing.JLabel();
+        cmbKodeDosen = new javax.swing.JComboBox<>();
+        lblPetunjuk = new javax.swing.JLabel();
+        btnTambah = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        btnResetPassword = new javax.swing.JButton();
+        btnBersihkan = new javax.swing.JButton();
+        scrollData = new javax.swing.JScrollPane();
+        tblData = new javax.swing.JTable();
+        lblStatus = new javax.swing.JLabel();
+
+        lblId.setText("ID");
+
+        txtId.setEditable(false);
+        txtId.setColumns(6);
+
+        lblUsername.setText("Username");
+
+        txtUsername.setColumns(20);
+
+        lblPassword.setText("Password");
+
+        pwdPassword.setColumns(20);
+
+        lblRole.setText("Role");
+
+        cmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "admin", "dosen", "mahasiswa" }));
+
+        lblNim.setText("NIM");
+
+        lblKodeDosen.setText("Kode Dosen");
+
+        lblPetunjuk.setForeground(new java.awt.Color(102, 102, 102));
+        lblPetunjuk.setText("Password hanya dipakai saat Tambah atau Reset. Saat Ubah, password tidak diubah.");
+
+        btnTambah.setText("Tambah");
+
+        btnUbah.setText("Ubah");
+
+        btnHapus.setText("Hapus");
+
+        btnResetPassword.setText("Reset Password");
+
+        btnBersihkan.setText("Bersihkan");
+
+        tblData.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Username", "Role", "NIM", "Kode Dosen"
+            }
+        ));
+        scrollData.setViewportView(tblData);
+
+        lblStatus.setText(" ");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblId)
+                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblUsername)
+                    .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblPassword)
+                    .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblRole)
+                    .addComponent(cmbRole, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblNim)
+                    .addComponent(cmbNim, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblKodeDosen)
+                    .addComponent(cmbKodeDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblPetunjuk)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnTambah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUbah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHapus)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnResetPassword)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBersihkan))
+                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 560, Short.MAX_VALUE)
+                    .addComponent(lblStatus))
+                .addGap(8, 8, 8))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(lblId)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblUsername)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblPassword)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblRole)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbRole, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblNim)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbNim, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblKodeDosen)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbKodeDosen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblPetunjuk)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTambah)
+                    .addComponent(btnUbah)
+                    .addComponent(btnHapus)
+                    .addComponent(btnResetPassword)
+                    .addComponent(btnBersihkan))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblStatus)
+                .addGap(8, 8, 8))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBersihkan;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnResetPassword;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JComboBox cmbKodeDosen;
+    private javax.swing.JComboBox cmbNim;
+    private javax.swing.JComboBox cmbRole;
+    private javax.swing.JLabel lblId;
+    private javax.swing.JLabel lblKodeDosen;
+    private javax.swing.JLabel lblNim;
+    private javax.swing.JLabel lblPassword;
+    private javax.swing.JLabel lblPetunjuk;
+    private javax.swing.JLabel lblRole;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblUsername;
+    private javax.swing.JPasswordField pwdPassword;
+    private javax.swing.JScrollPane scrollData;
+    private javax.swing.JTable tblData;
+    private javax.swing.JTextField txtId;
+    private javax.swing.JTextField txtUsername;
+    // End of variables declaration//GEN-END:variables
 }

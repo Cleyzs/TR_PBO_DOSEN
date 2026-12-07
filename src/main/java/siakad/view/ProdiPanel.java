@@ -1,19 +1,8 @@
 package siakad.view;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import javax.swing.BorderFactory;
-import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import siakad.model.Prodi;
@@ -23,26 +12,22 @@ import siakad.viewmodel.ProdiViewModel;
 
 /**
  * Layar CRUD Program Studi.
+ *
+ * Komponen dibuat lewat Form Editor (tab Design). Panel hanya membaca input
+ * dan memanggil ViewModel; SQL tetap di DAO.
  */
-public class ProdiPanel extends JPanel {
+public class ProdiPanel extends javax.swing.JPanel {
 
-    private final JTextField txtId = new JTextField(6);
-    private final JTextField txtNamaProdi = new JTextField(28);
-    private final JComboBox<ComboItem> cmbFakultas = new JComboBox<>();
-    private final DefaultTableModel tableModel;
-    private final JTable tblData;
-    private final JButton btnTambah = new JButton("Tambah");
-    private final JButton btnUbah = new JButton("Ubah");
-    private final JButton btnHapus = new JButton("Hapus");
-    private final JButton btnBersihkan = new JButton("Bersihkan");
-    private final JLabel lblStatus = new JLabel(" ");
     private final ProdiViewModel vm = new ProdiViewModel();
+    private final DefaultTableModel tableModel;
 
+    /**
+     * Creates new form ProdiPanel
+     */
     public ProdiPanel() {
-        setLayout(new BorderLayout(0, 8));
-        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        initComponents();
 
-        txtId.setEditable(false);
+        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
         tableModel = new DefaultTableModel(new Object[]{"ID", "Program Studi", "Fakultas"}, 0) {
             @Override
@@ -50,73 +35,17 @@ public class ProdiPanel extends JPanel {
                 return false;
             }
         };
-        tblData = new JTable(tableModel);
+        tblData.setModel(tableModel);
         tblData.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tblData.getTableHeader().setReorderingAllowed(false);
 
-        add(buatForm(), BorderLayout.NORTH);
-        add(new JScrollPane(tblData), BorderLayout.CENTER);
-        add(lblStatus, BorderLayout.SOUTH);
+        isiComboFakultas();
 
         tblData.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 isiFormDariBarisTerpilih();
             }
         });
-
-        vm.addPropertyChangeListener(evt -> {
-            if ("items".equals(evt.getPropertyName())) {
-                refreshTable();
-            }
-            if ("message".equals(evt.getPropertyName())) {
-                tampilkanPesan();
-            }
-        });
-
-        isiComboFakultas();
-        vm.load();
-    }
-
-    private JPanel buatForm() {
-        JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBorder(BorderFactory.createTitledBorder("Data Program Studi"));
-
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(4, 4, 4, 4);
-        gbc.anchor = GridBagConstraints.WEST;
-
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        panel.add(new JLabel("ID"), gbc);
-        gbc.gridx = 1;
-        panel.add(txtId, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        panel.add(new JLabel("Nama Prodi"), gbc);
-        gbc.gridx = 1;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.weightx = 1.0;
-        panel.add(txtNamaProdi, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 2;
-        gbc.weightx = 0;
-        gbc.fill = GridBagConstraints.NONE;
-        panel.add(new JLabel("Fakultas"), gbc);
-        gbc.gridx = 1;
-        panel.add(cmbFakultas, gbc);
-
-        JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-        panelTombol.add(btnTambah);
-        panelTombol.add(btnUbah);
-        panelTombol.add(btnHapus);
-        panelTombol.add(btnBersihkan);
-
-        gbc.gridx = 0;
-        gbc.gridy = 3;
-        gbc.gridwidth = 2;
-        panel.add(panelTombol, gbc);
 
         btnTambah.addActionListener(e -> {
             if (vm.save(txtNamaProdi.getText(), idComboTerpilih())) {
@@ -132,7 +61,16 @@ public class ProdiPanel extends JPanel {
         });
         btnBersihkan.addActionListener(e -> bersihkanForm());
 
-        return panel;
+        vm.addPropertyChangeListener(evt -> {
+            if ("items".equals(evt.getPropertyName())) {
+                refreshTable();
+            }
+            if ("message".equals(evt.getPropertyName())) {
+                tampilkanPesan();
+            }
+        });
+
+        vm.load();
     }
 
     private void isiComboFakultas() {
@@ -165,7 +103,7 @@ public class ProdiPanel extends JPanel {
         // pilih fakultas yang sesuai dengan baris ini
         Object namaFakultas = tableModel.getValueAt(baris, 2);
         for (int i = 0; i < cmbFakultas.getItemCount(); i++) {
-            ComboItem item = cmbFakultas.getItemAt(i);
+            ComboItem item = (ComboItem) cmbFakultas.getItemAt(i);
             if (item.getLabel().equals(namaFakultas)) {
                 cmbFakultas.setSelectedIndex(i);
                 break;
@@ -187,4 +125,128 @@ public class ProdiPanel extends JPanel {
         lblStatus.setText(vm.getMessage());
         lblStatus.setForeground(vm.isError() ? Color.RED : new Color(0x2E7D32));
     }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        lblId = new javax.swing.JLabel();
+        txtId = new javax.swing.JTextField();
+        lblNamaProdi = new javax.swing.JLabel();
+        txtNamaProdi = new javax.swing.JTextField();
+        lblFakultas = new javax.swing.JLabel();
+        cmbFakultas = new javax.swing.JComboBox<>();
+        btnTambah = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        btnBersihkan = new javax.swing.JButton();
+        scrollData = new javax.swing.JScrollPane();
+        tblData = new javax.swing.JTable();
+        lblStatus = new javax.swing.JLabel();
+
+        lblId.setText("ID");
+
+        txtId.setEditable(false);
+        txtId.setColumns(6);
+
+        lblNamaProdi.setText("Nama Program Studi");
+
+        txtNamaProdi.setColumns(28);
+
+        lblFakultas.setText("Fakultas");
+
+        btnTambah.setText("Tambah");
+
+        btnUbah.setText("Ubah");
+
+        btnHapus.setText("Hapus");
+
+        btnBersihkan.setText("Bersihkan");
+
+        tblData.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Program Studi", "Fakultas"
+            }
+        ));
+        scrollData.setViewportView(tblData);
+
+        lblStatus.setText(" ");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblId)
+                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblNamaProdi)
+                    .addComponent(txtNamaProdi, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblFakultas)
+                    .addComponent(cmbFakultas, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnTambah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUbah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHapus)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBersihkan))
+                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
+                    .addComponent(lblStatus))
+                .addGap(8, 8, 8))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(lblId)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblNamaProdi)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtNamaProdi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblFakultas)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbFakultas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTambah)
+                    .addComponent(btnUbah)
+                    .addComponent(btnHapus)
+                    .addComponent(btnBersihkan))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblStatus)
+                .addGap(8, 8, 8))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBersihkan;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JComboBox cmbFakultas;
+    private javax.swing.JLabel lblFakultas;
+    private javax.swing.JLabel lblId;
+    private javax.swing.JLabel lblNamaProdi;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JScrollPane scrollData;
+    private javax.swing.JTable tblData;
+    private javax.swing.JTextField txtId;
+    private javax.swing.JTextField txtNamaProdi;
+    // End of variables declaration//GEN-END:variables
 }

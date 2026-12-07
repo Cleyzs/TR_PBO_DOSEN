@@ -1,21 +1,9 @@
 package siakad.view;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import siakad.model.Periode;
@@ -24,32 +12,24 @@ import siakad.viewmodel.PeriodeViewModel;
 
 /**
  * Layar CRUD Periode Kuliah, termasuk tombol "Jadikan Aktif".
+ *
+ * Komponen dibuat lewat Form Editor (tab Design).
  */
-public class PeriodePanel extends JPanel {
+public class PeriodePanel extends javax.swing.JPanel {
 
     private static final DateTimeFormatter FORMAT_WAKTU =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
-    private final JTextField txtId = new JTextField(6);
-    private final JTextField txtTahunAjaran = new JTextField(12);
-    private final JComboBox<String> cmbSemester = new JComboBox<>(new String[]{"1", "2", "3"});
-    private final JTextField txtRegMulai = new JTextField(16);
-    private final JTextField txtRegSelesai = new JTextField(16);
-    private final JButton btnJadikanAktif = new JButton("Jadikan Aktif");
-    private final DefaultTableModel tableModel;
-    private final JTable tblData;
-    private final JButton btnTambah = new JButton("Tambah");
-    private final JButton btnUbah = new JButton("Ubah");
-    private final JButton btnHapus = new JButton("Hapus");
-    private final JButton btnBersihkan = new JButton("Bersihkan");
-    private final JLabel lblStatus = new JLabel(" ");
     private final PeriodeViewModel vm = new PeriodeViewModel();
+    private final DefaultTableModel tableModel;
 
+    /**
+     * Creates new form PeriodePanel
+     */
     public PeriodePanel() {
-        setLayout(new BorderLayout(0, 8));
-        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        initComponents();
 
-        txtId.setEditable(false);
+        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
         tableModel = new DefaultTableModel(
                 new Object[]{"ID", "Tahun Ajaran", "Semester", "Reg Mulai", "Reg Selesai", "Aktif"}, 0) {
@@ -58,91 +38,15 @@ public class PeriodePanel extends JPanel {
                 return false;
             }
         };
-        tblData = new JTable(tableModel);
+        tblData.setModel(tableModel);
         tblData.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tblData.getTableHeader().setReorderingAllowed(false);
-
-        add(buatForm(), BorderLayout.NORTH);
-        add(new JScrollPane(tblData), BorderLayout.CENTER);
-        add(lblStatus, BorderLayout.SOUTH);
 
         tblData.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 isiFormDariBarisTerpilih();
             }
         });
-
-        vm.addPropertyChangeListener(evt -> {
-            if ("items".equals(evt.getPropertyName())) {
-                refreshTable();
-            }
-            if ("message".equals(evt.getPropertyName())) {
-                tampilkanPesan();
-            }
-        });
-
-        vm.load();
-    }
-
-    private JPanel buatForm() {
-        JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBorder(BorderFactory.createTitledBorder("Data Periode Kuliah"));
-
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(4, 4, 4, 4);
-        gbc.anchor = GridBagConstraints.WEST;
-
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        panel.add(new JLabel("ID"), gbc);
-        gbc.gridx = 1;
-        panel.add(txtId, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        panel.add(new JLabel("Tahun Ajaran"), gbc);
-        gbc.gridx = 1;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.weightx = 1.0;
-        panel.add(txtTahunAjaran, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 2;
-        gbc.weightx = 0;
-        gbc.fill = GridBagConstraints.NONE;
-        panel.add(new JLabel("Semester"), gbc);
-        gbc.gridx = 1;
-        panel.add(cmbSemester, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 3;
-        panel.add(new JLabel("Reg Mulai"), gbc);
-        gbc.gridx = 1;
-        panel.add(txtRegMulai, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 4;
-        panel.add(new JLabel("Reg Selesai"), gbc);
-        gbc.gridx = 1;
-        panel.add(txtRegSelesai, gbc);
-
-        JLabel lblPetunjuk = new JLabel("Format tanggal: yyyy-MM-dd HH:mm, boleh dikosongkan.");
-        lblPetunjuk.setForeground(new Color(0x666666));
-        gbc.gridx = 1;
-        gbc.gridy = 5;
-        panel.add(lblPetunjuk, gbc);
-
-        JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-        panelTombol.add(btnTambah);
-        panelTombol.add(btnUbah);
-        panelTombol.add(btnHapus);
-        panelTombol.add(btnJadikanAktif);
-        panelTombol.add(btnBersihkan);
-
-        gbc.gridx = 0;
-        gbc.gridy = 6;
-        gbc.gridwidth = 2;
-        panel.add(panelTombol, gbc);
 
         btnTambah.addActionListener(e -> {
             if (vm.save(txtTahunAjaran.getText(), (String) cmbSemester.getSelectedItem(),
@@ -160,7 +64,16 @@ public class PeriodePanel extends JPanel {
         btnJadikanAktif.addActionListener(e -> vm.jadikanAktif(txtId.getText()));
         btnBersihkan.addActionListener(e -> bersihkanForm());
 
-        return panel;
+        vm.addPropertyChangeListener(evt -> {
+            if ("items".equals(evt.getPropertyName())) {
+                refreshTable();
+            }
+            if ("message".equals(evt.getPropertyName())) {
+                tampilkanPesan();
+            }
+        });
+
+        vm.load();
     }
 
     private void refreshTable() {
@@ -186,8 +99,8 @@ public class PeriodePanel extends JPanel {
         txtId.setText(String.valueOf(p.getPeriodeId()));
         txtTahunAjaran.setText(p.getTahunAjaran());
         cmbSemester.setSelectedItem(String.valueOf(p.getSemester()));
-        txtRegMulai.setText(formatWaktuUntukInput(p.getRegMulai()));
-        txtRegSelesai.setText(formatWaktuUntukInput(p.getRegSelesai()));
+        txtRegMulai.setText(formatWaktu(p.getRegMulai()));
+        txtRegSelesai.setText(formatWaktu(p.getRegSelesai()));
     }
 
     private void bersihkanForm() {
@@ -204,12 +117,177 @@ public class PeriodePanel extends JPanel {
         return waktu == null ? "" : waktu.format(FORMAT_WAKTU);
     }
 
-    private String formatWaktuUntukInput(LocalDateTime waktu) {
-        return waktu == null ? "" : waktu.format(FORMAT_WAKTU);
-    }
-
     private void tampilkanPesan() {
         lblStatus.setText(vm.getMessage());
         lblStatus.setForeground(vm.isError() ? Color.RED : new Color(0x2E7D32));
     }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        lblId = new javax.swing.JLabel();
+        txtId = new javax.swing.JTextField();
+        lblTahunAjaran = new javax.swing.JLabel();
+        txtTahunAjaran = new javax.swing.JTextField();
+        lblSemester = new javax.swing.JLabel();
+        cmbSemester = new javax.swing.JComboBox<>();
+        lblRegMulai = new javax.swing.JLabel();
+        txtRegMulai = new javax.swing.JTextField();
+        lblRegSelesai = new javax.swing.JLabel();
+        txtRegSelesai = new javax.swing.JTextField();
+        lblPetunjuk = new javax.swing.JLabel();
+        btnTambah = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        btnJadikanAktif = new javax.swing.JButton();
+        btnBersihkan = new javax.swing.JButton();
+        scrollData = new javax.swing.JScrollPane();
+        tblData = new javax.swing.JTable();
+        lblStatus = new javax.swing.JLabel();
+
+        lblId.setText("ID");
+
+        txtId.setEditable(false);
+        txtId.setColumns(6);
+
+        lblTahunAjaran.setText("Tahun Ajaran");
+
+        txtTahunAjaran.setColumns(12);
+
+        lblSemester.setText("Semester");
+
+        cmbSemester.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3" }));
+
+        lblRegMulai.setText("Reg Mulai");
+
+        txtRegMulai.setColumns(16);
+
+        lblRegSelesai.setText("Reg Selesai");
+
+        txtRegSelesai.setColumns(16);
+
+        lblPetunjuk.setForeground(new java.awt.Color(102, 102, 102));
+        lblPetunjuk.setText("Format tanggal: yyyy-MM-dd HH:mm, boleh dikosongkan.");
+
+        btnTambah.setText("Tambah");
+
+        btnUbah.setText("Ubah");
+
+        btnHapus.setText("Hapus");
+
+        btnJadikanAktif.setText("Jadikan Aktif");
+
+        btnBersihkan.setText("Bersihkan");
+
+        tblData.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Tahun Ajaran", "Semester", "Reg Mulai", "Reg Selesai", "Aktif"
+            }
+        ));
+        scrollData.setViewportView(tblData);
+
+        lblStatus.setText(" ");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblId)
+                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblTahunAjaran)
+                    .addComponent(txtTahunAjaran, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblSemester)
+                    .addComponent(cmbSemester, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblRegMulai)
+                    .addComponent(txtRegMulai, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblRegSelesai)
+                    .addComponent(txtRegSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblPetunjuk)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnTambah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUbah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHapus)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnJadikanAktif)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBersihkan))
+                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE)
+                    .addComponent(lblStatus))
+                .addGap(8, 8, 8))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(lblId)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblTahunAjaran)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtTahunAjaran, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblSemester)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbSemester, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblRegMulai)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtRegMulai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblRegSelesai)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtRegSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblPetunjuk)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTambah)
+                    .addComponent(btnUbah)
+                    .addComponent(btnHapus)
+                    .addComponent(btnJadikanAktif)
+                    .addComponent(btnBersihkan))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblStatus)
+                .addGap(8, 8, 8))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBersihkan;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnJadikanAktif;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JComboBox cmbSemester;
+    private javax.swing.JLabel lblId;
+    private javax.swing.JLabel lblPetunjuk;
+    private javax.swing.JLabel lblRegMulai;
+    private javax.swing.JLabel lblRegSelesai;
+    private javax.swing.JLabel lblSemester;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblTahunAjaran;
+    private javax.swing.JScrollPane scrollData;
+    private javax.swing.JTable tblData;
+    private javax.swing.JTextField txtId;
+    private javax.swing.JTextField txtRegMulai;
+    private javax.swing.JTextField txtRegSelesai;
+    private javax.swing.JTextField txtTahunAjaran;
+    // End of variables declaration//GEN-END:variables
 }

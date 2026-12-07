@@ -1,18 +1,7 @@
 package siakad.view;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import siakad.model.Ruang;
@@ -22,24 +11,20 @@ import siakad.viewmodel.RuangViewModel;
 /**
  * Layar CRUD Ruang.
  *
- * Kode ruang adalah primary key, jadi saat mengubah data field kode
- * dinonaktifkan; hanya kapasitas yang bisa diubah.
+ * Komponen dibuat lewat Form Editor (tab Design). Kode ruang adalah primary
+ * key, jadi saat mode Ubah field kode dinonaktifkan.
  */
-public class RuangPanel extends JPanel {
+public class RuangPanel extends javax.swing.JPanel {
 
-    private final JTextField txtKodeRuang = new JTextField(10);
-    private final JTextField txtKapasitas = new JTextField(8);
-    private final DefaultTableModel tableModel;
-    private final JTable tblData;
-    private final JButton btnTambah = new JButton("Tambah");
-    private final JButton btnUbah = new JButton("Ubah");
-    private final JButton btnHapus = new JButton("Hapus");
-    private final JButton btnBersihkan = new JButton("Bersihkan");
-    private final JLabel lblStatus = new JLabel(" ");
     private final RuangViewModel vm = new RuangViewModel();
+    private final DefaultTableModel tableModel;
 
+    /**
+     * Creates new form RuangPanel
+     */
     public RuangPanel() {
-        setLayout(new BorderLayout(0, 8));
+        initComponents();
+
         setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
         tableModel = new DefaultTableModel(new Object[]{"Kode Ruang", "Kapasitas"}, 0) {
@@ -48,66 +33,15 @@ public class RuangPanel extends JPanel {
                 return false;
             }
         };
-        tblData = new JTable(tableModel);
+        tblData.setModel(tableModel);
         tblData.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tblData.getTableHeader().setReorderingAllowed(false);
-
-        add(buatForm(), BorderLayout.NORTH);
-        add(new JScrollPane(tblData), BorderLayout.CENTER);
-        add(lblStatus, BorderLayout.SOUTH);
 
         tblData.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 isiFormDariBarisTerpilih();
             }
         });
-
-        vm.addPropertyChangeListener(evt -> {
-            if ("items".equals(evt.getPropertyName())) {
-                refreshTable();
-            }
-            if ("message".equals(evt.getPropertyName())) {
-                tampilkanPesan();
-            }
-        });
-
-        vm.load();
-    }
-
-    private JPanel buatForm() {
-        JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBorder(BorderFactory.createTitledBorder("Data Ruang"));
-
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(4, 4, 4, 4);
-        gbc.anchor = GridBagConstraints.WEST;
-
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        panel.add(new JLabel("Kode Ruang"), gbc);
-        gbc.gridx = 1;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.weightx = 1.0;
-        panel.add(txtKodeRuang, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        gbc.weightx = 0;
-        gbc.fill = GridBagConstraints.NONE;
-        panel.add(new JLabel("Kapasitas"), gbc);
-        gbc.gridx = 1;
-        panel.add(txtKapasitas, gbc);
-
-        JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-        panelTombol.add(btnTambah);
-        panelTombol.add(btnUbah);
-        panelTombol.add(btnHapus);
-        panelTombol.add(btnBersihkan);
-
-        gbc.gridx = 0;
-        gbc.gridy = 2;
-        gbc.gridwidth = 2;
-        panel.add(panelTombol, gbc);
 
         btnTambah.addActionListener(e -> {
             if (vm.save(txtKodeRuang.getText(), txtKapasitas.getText())) {
@@ -123,7 +57,16 @@ public class RuangPanel extends JPanel {
         });
         btnBersihkan.addActionListener(e -> bersihkanForm());
 
-        return panel;
+        vm.addPropertyChangeListener(evt -> {
+            if ("items".equals(evt.getPropertyName())) {
+                refreshTable();
+            }
+            if ("message".equals(evt.getPropertyName())) {
+                tampilkanPesan();
+            }
+        });
+
+        vm.load();
     }
 
     private void refreshTable() {
@@ -158,4 +101,115 @@ public class RuangPanel extends JPanel {
         lblStatus.setText(vm.getMessage());
         lblStatus.setForeground(vm.isError() ? Color.RED : new Color(0x2E7D32));
     }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        lblKodeRuang = new javax.swing.JLabel();
+        txtKodeRuang = new javax.swing.JTextField();
+        lblKapasitas = new javax.swing.JLabel();
+        txtKapasitas = new javax.swing.JTextField();
+        btnTambah = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        btnBersihkan = new javax.swing.JButton();
+        scrollData = new javax.swing.JScrollPane();
+        tblData = new javax.swing.JTable();
+        lblStatus = new javax.swing.JLabel();
+
+        lblKodeRuang.setText("Kode Ruang");
+
+        txtKodeRuang.setColumns(10);
+
+        lblKapasitas.setText("Kapasitas");
+
+        txtKapasitas.setColumns(8);
+
+        btnTambah.setText("Tambah");
+
+        btnUbah.setText("Ubah");
+
+        btnHapus.setText("Hapus");
+
+        btnBersihkan.setText("Bersihkan");
+
+        tblData.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Kode Ruang", "Kapasitas"
+            }
+        ));
+        scrollData.setViewportView(tblData);
+
+        lblStatus.setText(" ");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblKodeRuang)
+                    .addComponent(txtKodeRuang, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblKapasitas)
+                    .addComponent(txtKapasitas, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnTambah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUbah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHapus)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBersihkan))
+                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
+                    .addComponent(lblStatus))
+                .addGap(8, 8, 8))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(lblKodeRuang)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtKodeRuang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblKapasitas)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtKapasitas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTambah)
+                    .addComponent(btnUbah)
+                    .addComponent(btnHapus)
+                    .addComponent(btnBersihkan))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblStatus)
+                .addGap(8, 8, 8))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBersihkan;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JLabel lblKapasitas;
+    private javax.swing.JLabel lblKodeRuang;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JScrollPane scrollData;
+    private javax.swing.JTable tblData;
+    private javax.swing.JTextField txtKapasitas;
+    private javax.swing.JTextField txtKodeRuang;
+    // End of variables declaration//GEN-END:variables
 }

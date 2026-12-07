@@ -1,21 +1,8 @@
 package siakad.view;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
 import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
 import javax.swing.JTable;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import siakad.viewmodel.PortalMahasiswaViewModel;
@@ -24,27 +11,23 @@ import siakad.viewmodel.PortalMahasiswaViewModel;
  * Portal Mahasiswa: melihat KST, daftar tugas, dan nilai, serta
  * mengumpulkan tugas.
  *
- * Semua data diambil berdasarkan NIM yang login (Session.getNim()),
- * bukan dari input pengguna.
+ * Komponen dibuat lewat Form Editor (tab Design). Semua data diambil
+ * berdasarkan NIM yang login (Session.getNim()), bukan dari input pengguna.
  */
-public class PortalMahasiswaPanel extends JPanel {
+public class PortalMahasiswaPanel extends javax.swing.JPanel {
 
     private final PortalMahasiswaViewModel vm = new PortalMahasiswaViewModel();
 
-    private final DefaultTableModel modelKst;
-    private final DefaultTableModel modelTugas;
-    private final DefaultTableModel modelNilai;
-    private final JTable tblKst;
-    private final JTable tblTugas;
-    private final JTable tblNilai;
+    private DefaultTableModel modelKst;
+    private DefaultTableModel modelTugas;
+    private DefaultTableModel modelNilai;
 
-    private final JTextField txtIdTugas = new JTextField(6);
-    private final JTextArea txaJawaban = new JTextArea(4, 40);
-    private final JButton btnKumpulkan = new JButton("Kumpulkan");
-    private final JLabel lblStatus = new JLabel(" ");
-
+    /**
+     * Creates new form PortalMahasiswaPanel
+     */
     public PortalMahasiswaPanel() {
-        setLayout(new BorderLayout(0, 8));
+        initComponents();
+
         setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
 
         modelKst = modelTetap(new Object[]{"Tahun", "Smt", "Kode MK", "Mata Kuliah", "SKS",
@@ -54,17 +37,9 @@ public class PortalMahasiswaPanel extends JPanel {
         modelNilai = modelTetap(new Object[]{"Tahun", "Smt", "Kode MK", "Mata Kuliah",
             "SKS", "Nilai"});
 
-        tblKst = tabel(modelKst);
-        tblTugas = tabel(modelTugas);
-        tblNilai = tabel(modelNilai);
-
-        JTabbedPane tabPortal = new JTabbedPane();
-        tabPortal.addTab("KST", new JScrollPane(tblKst));
-        tabPortal.addTab("Tugas", buatTabTugas());
-        tabPortal.addTab("Nilai", new JScrollPane(tblNilai));
-
-        add(tabPortal, BorderLayout.CENTER);
-        add(lblStatus, BorderLayout.SOUTH);
+        siapkanTabel(tblKst, modelKst);
+        siapkanTabel(tblTugas, modelTugas);
+        siapkanTabel(tblNilai, modelNilai);
 
         tblTugas.getSelectionModel().addListSelectionListener(e -> {
             if (e.getValueIsAdjusting()) {
@@ -75,6 +50,9 @@ public class PortalMahasiswaPanel extends JPanel {
                 txtIdTugas.setText(String.valueOf(modelTugas.getValueAt(baris, 0)));
             }
         });
+
+        btnKumpulkan.addActionListener(e ->
+                vm.kumpulkan(txtIdTugas.getText(), txaJawaban.getText()));
 
         vm.addPropertyChangeListener(evt -> {
             if ("kst".equals(evt.getPropertyName())) {
@@ -92,51 +70,6 @@ public class PortalMahasiswaPanel extends JPanel {
         vm.loadTugas();
     }
 
-    private JPanel buatTabTugas() {
-        JPanel panel = new JPanel(new BorderLayout(0, 8));
-        panel.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
-        panel.add(new JScrollPane(tblTugas), BorderLayout.CENTER);
-
-        JPanel panelBawah = new JPanel(new GridBagLayout());
-        panelBawah.setBorder(BorderFactory.createTitledBorder("Kumpulkan Tugas"));
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(4, 4, 4, 4);
-        gbc.anchor = GridBagConstraints.WEST;
-
-        txtIdTugas.setEditable(false);
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        panelBawah.add(new JLabel("ID Tugas"), gbc);
-        gbc.gridx = 1;
-        panelBawah.add(txtIdTugas, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        gbc.anchor = GridBagConstraints.NORTHWEST;
-        panelBawah.add(new JLabel("Jawaban"), gbc);
-        gbc.gridx = 1;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.weightx = 1.0;
-        txaJawaban.setLineWrap(true);
-        txaJawaban.setWrapStyleWord(true);
-        txaJawaban.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-        panelBawah.add(new JScrollPane(txaJawaban), gbc);
-
-        JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
-        panelTombol.add(btnKumpulkan);
-        gbc.gridx = 1;
-        gbc.gridy = 2;
-        gbc.weightx = 0;
-        gbc.fill = GridBagConstraints.NONE;
-        panelBawah.add(panelTombol, gbc);
-
-        btnKumpulkan.addActionListener(e ->
-                vm.kumpulkan(txtIdTugas.getText(), txaJawaban.getText()));
-
-        panel.add(panelBawah, BorderLayout.SOUTH);
-        return panel;
-    }
-
     private DefaultTableModel modelTetap(Object[] kolom) {
         return new DefaultTableModel(kolom, 0) {
             @Override
@@ -146,12 +79,11 @@ public class PortalMahasiswaPanel extends JPanel {
         };
     }
 
-    private JTable tabel(DefaultTableModel model) {
-        JTable tabel = new JTable(model);
+    private void siapkanTabel(JTable tabel, DefaultTableModel model) {
+        tabel.setModel(model);
         tabel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tabel.getTableHeader().setReorderingAllowed(false);
         tabel.setAutoCreateRowSorter(true);
-        return tabel;
     }
 
     private void refreshKst() {
@@ -175,4 +107,181 @@ public class PortalMahasiswaPanel extends JPanel {
         lblStatus.setText(vm.getMessage());
         lblStatus.setForeground(vm.isError() ? Color.RED : new Color(0x2E7D32));
     }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        tabPortal = new javax.swing.JTabbedPane();
+        panelKst = new javax.swing.JPanel();
+        scrollKst = new javax.swing.JScrollPane();
+        tblKst = new javax.swing.JTable();
+        panelTugas = new javax.swing.JPanel();
+        scrollTugas = new javax.swing.JScrollPane();
+        tblTugas = new javax.swing.JTable();
+        lblIdTugas = new javax.swing.JLabel();
+        txtIdTugas = new javax.swing.JTextField();
+        lblJawaban = new javax.swing.JLabel();
+        scrollJawaban = new javax.swing.JScrollPane();
+        txaJawaban = new javax.swing.JTextArea();
+        btnKumpulkan = new javax.swing.JButton();
+        panelNilai = new javax.swing.JPanel();
+        scrollNilai = new javax.swing.JScrollPane();
+        tblNilai = new javax.swing.JTable();
+        lblStatus = new javax.swing.JLabel();
+
+        tblKst.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Tahun", "Smt", "Kode MK", "Mata Kuliah", "SKS", "Kelas", "Dosen", "Hari", "Jam", "Ruang", "Nilai"
+            }
+        ));
+        scrollKst.setViewportView(tblKst);
+
+        javax.swing.GroupLayout panelKstLayout = new javax.swing.GroupLayout(panelKst);
+        panelKst.setLayout(panelKstLayout);
+        panelKstLayout.setHorizontalGroup(
+            panelKstLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scrollKst, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        panelKstLayout.setVerticalGroup(
+            panelKstLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scrollKst, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+
+        tabPortal.addTab("KST", panelKst);
+
+        tblTugas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Kode MK", "Mata Kuliah", "Judul", "Batas Kumpul", "Status", "Nilai"
+            }
+        ));
+        scrollTugas.setViewportView(tblTugas);
+
+        lblIdTugas.setText("ID Tugas");
+
+        txtIdTugas.setEditable(false);
+        txtIdTugas.setColumns(6);
+
+        lblJawaban.setText("Jawaban");
+
+        txaJawaban.setColumns(40);
+        txaJawaban.setLineWrap(true);
+        txaJawaban.setRows(4);
+        txaJawaban.setWrapStyleWord(true);
+        scrollJawaban.setViewportView(txaJawaban);
+
+        btnKumpulkan.setText("Kumpulkan");
+
+        javax.swing.GroupLayout panelTugasLayout = new javax.swing.GroupLayout(panelTugas);
+        panelTugas.setLayout(panelTugasLayout);
+        panelTugasLayout.setHorizontalGroup(
+            panelTugasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelTugasLayout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(panelTugasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrollTugas, javax.swing.GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE)
+                    .addComponent(lblIdTugas)
+                    .addComponent(txtIdTugas, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblJawaban)
+                    .addComponent(scrollJawaban, javax.swing.GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE)
+                    .addComponent(btnKumpulkan))
+                .addGap(10, 10, 10))
+        );
+        panelTugasLayout.setVerticalGroup(
+            panelTugasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelTugasLayout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addComponent(scrollTugas, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblIdTugas)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtIdTugas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblJawaban)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(scrollJawaban, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnKumpulkan)
+                .addGap(10, 10, 10))
+        );
+
+        tabPortal.addTab("Tugas", panelTugas);
+
+        tblNilai.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Tahun", "Smt", "Kode MK", "Mata Kuliah", "SKS", "Nilai"
+            }
+        ));
+        scrollNilai.setViewportView(tblNilai);
+
+        javax.swing.GroupLayout panelNilaiLayout = new javax.swing.GroupLayout(panelNilai);
+        panelNilai.setLayout(panelNilaiLayout);
+        panelNilaiLayout.setHorizontalGroup(
+            panelNilaiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scrollNilai, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        panelNilaiLayout.setVerticalGroup(
+            panelNilaiLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scrollNilai, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+
+        tabPortal.addTab("Nilai", panelNilai);
+
+        lblStatus.setText(" ");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(tabPortal, javax.swing.GroupLayout.DEFAULT_SIZE, 800, Short.MAX_VALUE)
+                    .addComponent(lblStatus))
+                .addGap(8, 8, 8))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(tabPortal, javax.swing.GroupLayout.DEFAULT_SIZE, 420, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblStatus)
+                .addGap(8, 8, 8))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnKumpulkan;
+    private javax.swing.JLabel lblIdTugas;
+    private javax.swing.JLabel lblJawaban;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JPanel panelKst;
+    private javax.swing.JPanel panelNilai;
+    private javax.swing.JPanel panelTugas;
+    private javax.swing.JScrollPane scrollJawaban;
+    private javax.swing.JScrollPane scrollKst;
+    private javax.swing.JScrollPane scrollNilai;
+    private javax.swing.JScrollPane scrollTugas;
+    private javax.swing.JTabbedPane tabPortal;
+    private javax.swing.JTable tblKst;
+    private javax.swing.JTable tblNilai;
+    private javax.swing.JTable tblTugas;
+    private javax.swing.JTextArea txaJawaban;
+    private javax.swing.JTextField txtIdTugas;
+    // End of variables declaration//GEN-END:variables
 }
