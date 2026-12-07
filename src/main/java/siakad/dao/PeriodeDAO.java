@@ -12,14 +12,6 @@ import java.util.List;
 import siakad.db.DatabaseConnection;
 import siakad.model.Periode;
 
-/**
- * Akses tabel periode.
- *
- * Method setAktif memakai transaksi: mematikan semua periode lalu
- * menyalakan satu periode. Kalau periode yang diminta tidak ada,
- * perubahan dibatalkan (rollback) supaya tidak ada kondisi
- * "tidak ada periode aktif sama sekali".
- */
 public class PeriodeDAO {
 
     public List<Periode> findAll() throws SQLException {
@@ -37,7 +29,6 @@ public class PeriodeDAO {
         return hasil;
     }
 
-    /** Periode yang aktif; null kalau tidak ada. */
     public Periode findAktif() throws SQLException {
         String sql = "SELECT periode_id, tahun_ajaran, semester, reg_mulai, reg_selesai, aktif "
                 + "FROM periode WHERE aktif = 1";
@@ -52,7 +43,6 @@ public class PeriodeDAO {
         return null;
     }
 
-    /** Insert selalu dengan aktif = 0; periode aktif hanya diatur lewat setAktif. */
     public int insert(Periode p) throws SQLException {
         String sql = "INSERT INTO periode (tahun_ajaran, semester, reg_mulai, reg_selesai, aktif) "
                 + "VALUES (?, ?, ?, ?, 0)";
@@ -92,11 +82,6 @@ public class PeriodeDAO {
         }
     }
 
-    /**
-     * Menjadikan satu periode aktif dan mematikan yang lain dalam satu transaksi.
-     *
-     * @throws SQLException kalau periode tidak ditemukan (setelah rollback)
-     */
     public void setAktif(int periodeId) throws SQLException {
         String sqlMatikan = "UPDATE periode SET aktif = 0";
         String sqlNyalakan = "UPDATE periode SET aktif = 1 WHERE periode_id = ?";
@@ -127,7 +112,7 @@ public class PeriodeDAO {
                 try {
                     conn.rollback();
                 } catch (SQLException ex) {
-                    // rollback gagal, error asli tetap dilempar
+
                 }
             }
             throw e;
@@ -137,7 +122,7 @@ public class PeriodeDAO {
                     conn.setAutoCommit(true);
                     conn.close();
                 } catch (SQLException ex) {
-                    // koneksi sudah tidak terpakai
+
                 }
             }
         }

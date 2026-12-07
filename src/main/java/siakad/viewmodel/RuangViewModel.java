@@ -9,9 +9,6 @@ import siakad.util.BaseViewModel;
 import siakad.util.DialogUtil;
 import siakad.util.Validator;
 
-/**
- * Logika layar Ruang.
- */
 public class RuangViewModel extends BaseViewModel {
 
     private final RuangDAO dao = new RuangDAO();

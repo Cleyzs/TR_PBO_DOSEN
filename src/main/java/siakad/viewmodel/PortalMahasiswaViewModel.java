@@ -9,12 +9,6 @@ import siakad.util.DialogUtil;
 import siakad.util.Session;
 import siakad.util.Validator;
 
-/**
- * Logika Portal Mahasiswa.
- *
- * NIM selalu diambil dari Session, tidak pernah dari input pengguna,
- * supaya mahasiswa tidak bisa melihat data mahasiswa lain.
- */
 public class PortalMahasiswaViewModel extends BaseViewModel {
 
     private final PortalDAO dao = new PortalDAO();
@@ -57,10 +51,6 @@ public class PortalMahasiswaViewModel extends BaseViewModel {
         }
     }
 
-    /**
-     * Mengumpulkan tugas. Mengumpulkan ulang tetap boleh selama belum
-     * melewati batas_kumpul.
-     */
     public boolean kumpulkan(String tugasIdText, String jawaban) {
         try {
             Validator.requireNotBlank("Jawaban", jawaban);

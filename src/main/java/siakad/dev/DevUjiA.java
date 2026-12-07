@@ -26,12 +26,6 @@ import siakad.viewmodel.ProdiViewModel;
 import siakad.viewmodel.RuangViewModel;
 import siakad.viewmodel.UserViewModel;
 
-/**
- * Uji otomatis modul Anggota A (A2-A8) terhadap database yang sedang berjalan.
- *
- * Class ini bukan fitur aplikasi; hanya alat bantu pengujian di terminal.
- * Jalankan: mvn exec:java -Dexec.mainClass=siakad.dev.DevUjiA
- */
 public class DevUjiA {
 
     private static int lulus = 0;
@@ -55,8 +49,6 @@ public class DevUjiA {
             System.exit(1);
         }
     }
-
-    // ---------------------------------------------------------------- A2
 
     private static void ujiPassword() throws SQLException {
         System.out.println();
@@ -96,8 +88,6 @@ public class DevUjiA {
         Session.logout();
     }
 
-    // ---------------------------------------------------------------- A3
-
     private static void ujiFakultas() throws SQLException {
         System.out.println();
         System.out.println("-- A3: Fakultas --");
@@ -127,8 +117,6 @@ public class DevUjiA {
                 !vm.delete("abc") && "ID fakultas harus berupa angka.".equals(vm.getMessage()));
     }
 
-    // ---------------------------------------------------------------- A4
-
     private static void ujiProdi() throws SQLException {
         System.out.println();
         System.out.println("-- A4: Program Studi --");
@@ -154,8 +142,6 @@ public class DevUjiA {
                 !vm.delete("1") && vm.getMessage().startsWith("Operasi ditolak database"));
         cek("combo fakultas terisi", !vm.getFakultasOptions().isEmpty());
     }
-
-    // ---------------------------------------------------------------- A5
 
     private static void ujiPeriode() throws SQLException {
         System.out.println();
@@ -204,8 +190,6 @@ public class DevUjiA {
                 && dao.findAktif() != null && dao.findAktif().getPeriodeId() == 3);
     }
 
-    // ---------------------------------------------------------------- A6
-
     private static void ujiRuang() throws SQLException {
         System.out.println();
         System.out.println("-- A6: Ruang --");
@@ -237,8 +221,6 @@ public class DevUjiA {
         cek("hapus ruang yang dipakai kelas ditolak ramah",
                 !vm.delete("FTI455") && vm.getMessage().startsWith("Operasi ditolak database"));
     }
-
-    // ---------------------------------------------------------------- A7
 
     private static void ujiUser() throws SQLException {
         System.out.println();
@@ -290,8 +272,6 @@ public class DevUjiA {
         cek("combo dosen terisi", !vm.getDosenOptions().isEmpty());
     }
 
-    // ---------------------------------------------------------------- A8
-
     private static void ujiPortal() throws SQLException {
         System.out.println();
         System.out.println("-- A8: Portal Mahasiswa --");
@@ -325,7 +305,6 @@ public class DevUjiA {
         }
         cek("bukan peserta kelas ditolak", ditolak);
 
-        // batas_kumpul tugas 3 sementara dimundurkan ke masa lalu
         ubahBatasTugas(3, "2020-01-01 00:00:00");
         boolean lewat = false;
         try {
@@ -338,7 +317,6 @@ public class DevUjiA {
 
         Session.logout();
 
-        // bersihkan data uji
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(
                      "DELETE FROM pengumpulan_tugas WHERE tugas_id = 2")) {
@@ -347,8 +325,6 @@ public class DevUjiA {
         cek("data uji pengumpulan dibersihkan",
                 "Belum".equals(cariStatusTugas(dao.findTugas("672099001"), "2")));
     }
-
-    // ------------------------------------------------------------ bantuan
 
     private static void ubahBatasTugas(int tugasId, String batas) throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
@@ -376,7 +352,7 @@ public class DevUjiA {
                 try {
                     dao.delete(f.getFakultasId());
                 } catch (SQLException e) {
-                    // masih dipakai, biarkan
+
                 }
             }
         }
@@ -388,7 +364,7 @@ public class DevUjiA {
                 try {
                     dao.delete(p.getProdiId());
                 } catch (SQLException e) {
-                    // masih dipakai, biarkan
+
                 }
             }
         }
@@ -400,7 +376,7 @@ public class DevUjiA {
                 try {
                     dao.delete(p.getPeriodeId());
                 } catch (SQLException e) {
-                    // masih dipakai, biarkan
+
                 }
             }
         }

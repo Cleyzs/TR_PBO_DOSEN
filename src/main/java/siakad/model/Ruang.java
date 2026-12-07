@@ -1,9 +1,5 @@
 package siakad.model;
 
-/**
- * Satu baris tabel ruang. Kode ruang adalah primary key (bukan auto increment),
- * jadi tidak berubah setelah data dibuat.
- */
 public class Ruang {
 
     private String kodeRuang;
@@ -18,7 +14,6 @@ public class Ruang {
         return kodeRuang;
     }
 
-    /** Kode ruang selalu disimpan dalam huruf besar. */
     public void setKodeRuang(String kodeRuang) {
         this.kodeRuang = kodeRuang == null ? null : kodeRuang.toUpperCase();
     }

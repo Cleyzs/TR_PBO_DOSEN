@@ -1,11 +1,5 @@
 package siakad.model;
 
-/**
- * Satu baris tabel users: akun untuk login.
- *
- * Password tidak disimpan di sini sebagai teks biasa, melainkan
- * passwordHash hasil PasswordUtil.hash.
- */
 public class User {
 
     private int userId;
@@ -15,7 +9,6 @@ public class User {
     private String nim;
     private String kodeDosen;
 
-    /** Untuk data yang dibaca dari database (sudah punya user_id). */
     public User(int userId, String username, String passwordHash, String role,
                 String nim, String kodeDosen) {
         this.userId = userId;
@@ -26,7 +19,6 @@ public class User {
         this.kodeDosen = kodeDosen;
     }
 
-    /** Untuk akun baru yang akan di-insert (user_id diisi database). */
     public User(String username, String passwordHash, String role, String nim, String kodeDosen) {
         this.username = username;
         this.passwordHash = passwordHash;
@@ -67,7 +59,6 @@ public class User {
         this.role = role;
     }
 
-    /** @return nim kalau role mahasiswa, selain itu null */
     public String getNim() {
         return nim;
     }
@@ -76,7 +67,6 @@ public class User {
         this.nim = nim;
     }
 
-    /** @return kode dosen kalau role dosen, selain itu null */
     public String getKodeDosen() {
         return kodeDosen;
     }

@@ -12,12 +12,6 @@ import siakad.util.PasswordUtil;
 import siakad.util.Session;
 import siakad.util.Validator;
 
-/**
- * Logika layar Pengelolaan Akun.
- *
- * Aturan penting: password selalu di-hash sebelum disimpan, dan akun yang
- * sedang dipakai tidak boleh dihapus.
- */
 public class UserViewModel extends BaseViewModel {
 
     private final UserDAO dao = new UserDAO();
@@ -111,7 +105,6 @@ public class UserViewModel extends BaseViewModel {
         }
     }
 
-    /** Mengganti password akun dengan hash baru. */
     public boolean resetPassword(String userId, String passwordBaru) {
         try {
             int id = Validator.parseInt("ID akun", userId);
@@ -171,7 +164,6 @@ public class UserViewModel extends BaseViewModel {
         return role;
     }
 
-    /** Admin tidak boleh punya nim; mahasiswa wajib punya nim. */
     private String nimUntukRole(String role, String nim) {
         if ("mahasiswa".equals(role)) {
             if (nim == null || nim.trim().isEmpty()) {
@@ -182,7 +174,6 @@ public class UserViewModel extends BaseViewModel {
         return null;
     }
 
-    /** Admin dan mahasiswa tidak boleh punya kode dosen; dosen wajib punya. */
     private String dosenUntukRole(String role, String kodeDosen) {
         if ("dosen".equals(role)) {
             if (kodeDosen == null || kodeDosen.trim().isEmpty()) {

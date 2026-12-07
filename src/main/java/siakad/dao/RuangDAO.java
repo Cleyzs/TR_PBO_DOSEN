@@ -9,9 +9,6 @@ import java.util.List;
 import siakad.db.DatabaseConnection;
 import siakad.model.Ruang;
 
-/**
- * Akses tabel ruang.
- */
 public class RuangDAO {
 
     public List<Ruang> findAll() throws SQLException {
@@ -28,7 +25,6 @@ public class RuangDAO {
         return hasil;
     }
 
-    /** Insert; kode duplikat akan menghasilkan SQLState 23000. */
     public int insert(Ruang r) throws SQLException {
         String sql = "INSERT INTO ruang (kode_ruang, kapasitas) VALUES (?, ?)";
 
@@ -40,7 +36,6 @@ public class RuangDAO {
         }
     }
 
-    /** Hanya kapasitas yang boleh diubah; kode ruang adalah primary key. */
     public int update(Ruang r) throws SQLException {
         String sql = "UPDATE ruang SET kapasitas = ? WHERE kode_ruang = ?";
 

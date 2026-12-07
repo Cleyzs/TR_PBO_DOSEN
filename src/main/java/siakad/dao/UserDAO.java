@@ -11,15 +11,8 @@ import siakad.db.DatabaseConnection;
 import siakad.model.User;
 import siakad.util.ComboItem;
 
-/**
- * Akses tabel users, ditambah dua query untuk mengisi combo box
- * NIM mahasiswa dan kode dosen.
- *
- * Semua method memakai PreparedStatement dan try-with-resources.
- */
 public class UserDAO {
 
-    /** Mencari akun berdasarkan username; null kalau tidak ada. */
     public User findByUsername(String username) throws SQLException {
         String sql = "SELECT user_id, username, password_hash, role, nim, kode_dosen "
                 + "FROM users WHERE username = ?";
@@ -36,7 +29,6 @@ public class UserDAO {
         return null;
     }
 
-    /** Semua akun, urut user_id. */
     public List<User> findAll() throws SQLException {
         String sql = "SELECT user_id, username, password_hash, role, nim, kode_dosen "
                 + "FROM users ORDER BY user_id";
@@ -52,11 +44,6 @@ public class UserDAO {
         return hasil;
     }
 
-    /**
-     * Menambah akun. passwordHash harus sudah berupa hasil PasswordUtil.hash.
-     *
-     * @return jumlah baris yang ditambahkan
-     */
     public int insert(User u) throws SQLException {
         String sql = "INSERT INTO users (username, password_hash, role, nim, kode_dosen) "
                 + "VALUES (?, ?, ?, ?, ?)";
@@ -72,12 +59,6 @@ public class UserDAO {
         }
     }
 
-    /**
-     * Mengubah username, role, nim, dan kode dosen. Password tidak diubah
-     * di sini; gunakan updatePassword.
-     *
-     * @return jumlah baris yang berubah
-     */
     public int update(User u) throws SQLException {
         String sql = "UPDATE users SET username = ?, role = ?, nim = ?, kode_dosen = ? "
                 + "WHERE user_id = ?";
@@ -93,7 +74,6 @@ public class UserDAO {
         }
     }
 
-    /** Mengganti password dengan hash baru. */
     public int updatePassword(int userId, String newHash) throws SQLException {
         String sql = "UPDATE users SET password_hash = ? WHERE user_id = ?";
 
@@ -105,7 +85,6 @@ public class UserDAO {
         }
     }
 
-    /** Menghapus akun. */
     public int delete(int userId) throws SQLException {
         String sql = "DELETE FROM users WHERE user_id = ?";
 
@@ -116,7 +95,6 @@ public class UserDAO {
         }
     }
 
-    /** Isi combo NIM mahasiswa: id = nim, label = "nim - nama". */
     public List<ComboItem> findMahasiswaOptions() throws SQLException {
         String sql = "SELECT nim, nama FROM mahasiswa ORDER BY nim";
         List<ComboItem> hasil = new ArrayList<>();
@@ -132,7 +110,6 @@ public class UserDAO {
         return hasil;
     }
 
-    /** Isi combo dosen: id = kode_dosen, label = "kode - nama". */
     public List<ComboItem> findDosenOptions() throws SQLException {
         String sql = "SELECT kode_dosen, nama FROM dosen ORDER BY kode_dosen";
         List<ComboItem> hasil = new ArrayList<>();
@@ -158,7 +135,6 @@ public class UserDAO {
                 rs.getString("kode_dosen"));
     }
 
-    /** Kolom nim / kode_dosen nullable; string kosong disimpan sebagai NULL. */
     private void isiAtauNull(PreparedStatement ps, int index, String nilai) throws SQLException {
         if (nilai == null || nilai.trim().isEmpty()) {
             ps.setNull(index, Types.VARCHAR);

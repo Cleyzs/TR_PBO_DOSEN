@@ -1,11 +1,5 @@
 package siakad.model;
 
-/**
- * Satu baris tabel prodi.
- *
- * namaFakultas hanya dipakai untuk tampilan (hasil JOIN), tidak disimpan
- * ke tabel prodi.
- */
 public class Prodi {
 
     private int prodiId;
@@ -13,7 +7,6 @@ public class Prodi {
     private String namaProdi;
     private String namaFakultas;
 
-    /** Untuk data hasil JOIN yang sudah lengkap. */
     public Prodi(int prodiId, int fakultasId, String namaProdi, String namaFakultas) {
         this.prodiId = prodiId;
         this.fakultasId = fakultasId;
@@ -21,7 +14,6 @@ public class Prodi {
         this.namaFakultas = namaFakultas;
     }
 
-    /** Untuk prodi baru yang akan di-insert. */
     public Prodi(int fakultasId, String namaProdi) {
         this.fakultasId = fakultasId;
         this.namaProdi = namaProdi;

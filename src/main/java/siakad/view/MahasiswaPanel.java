@@ -5,12 +5,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
-/**
- * Stub untuk modul Mahasiswa.
- *
- * Isi class ini diganti oleh pemilik modul. Nama file dan nama class
- * TIDAK boleh diubah supaya MainFrame tetap bisa memanggilnya.
- */
 public class MahasiswaPanel extends JPanel {
 
     public MahasiswaPanel() {

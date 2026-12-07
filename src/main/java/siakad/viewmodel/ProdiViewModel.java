@@ -10,9 +10,6 @@ import siakad.util.ComboItem;
 import siakad.util.DialogUtil;
 import siakad.util.Validator;
 
-/**
- * Logika layar Program Studi.
- */
 public class ProdiViewModel extends BaseViewModel {
 
     private final ProdiDAO dao = new ProdiDAO();
@@ -95,7 +92,6 @@ public class ProdiViewModel extends BaseViewModel {
         }
     }
 
-    /** Untuk mengisi combo fakultas di Panel. */
     public List<ComboItem> getFakultasOptions() {
         try {
             return dao.findFakultasOptions();

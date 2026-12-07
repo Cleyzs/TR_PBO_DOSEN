@@ -2,12 +2,6 @@ package siakad.model;
 
 import java.time.LocalDateTime;
 
-/**
- * Satu baris tabel periode (tahun ajaran + semester).
- *
- * semester: 1 = ganjil, 2 = genap, 3 = pendek.
- * Hanya satu periode yang boleh aktif pada satu waktu.
- */
 public class Periode {
 
     private int periodeId;
@@ -27,7 +21,6 @@ public class Periode {
         this.aktif = aktif;
     }
 
-    /** Untuk periode baru; status aktif selalu false (diatur lewat setAktif). */
     public Periode(String tahunAjaran, int semester,
                    LocalDateTime regMulai, LocalDateTime regSelesai) {
         this.tahunAjaran = tahunAjaran;

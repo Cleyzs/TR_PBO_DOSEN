@@ -10,9 +10,6 @@ import siakad.util.BaseViewModel;
 import siakad.util.DialogUtil;
 import siakad.util.Validator;
 
-/**
- * Logika layar Periode Kuliah, termasuk menjadikan satu periode aktif.
- */
 public class PeriodeViewModel extends BaseViewModel {
 
     private final PeriodeDAO dao = new PeriodeDAO();
@@ -103,7 +100,6 @@ public class PeriodeViewModel extends BaseViewModel {
         }
     }
 
-    /** Menjadikan satu periode aktif; periode lain otomatis tidak aktif. */
     public boolean jadikanAktif(String periodeId) {
         try {
             int id = Validator.parseInt("ID periode", periodeId);
@@ -149,7 +145,6 @@ public class PeriodeViewModel extends BaseViewModel {
         }
     }
 
-    /** String kosong berarti tanggal registrasi tidak diisi (null). */
     private LocalDateTime bacaWaktu(String teks) {
         if (teks == null || teks.trim().isEmpty()) {
             return null;

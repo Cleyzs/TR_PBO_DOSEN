@@ -10,21 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 import siakad.db.DatabaseConnection;
 
-/**
- * Query khusus Portal Mahasiswa.
- *
- * Sengaja tidak bergantung pada DAO milik anggota B atau C: semua JOIN
- * ditulis di sini dan hasilnya berupa array String sederhana, supaya
- * Portal Mahasiswa tetap jalan walau modul lain belum selesai.
- */
 public class PortalDAO {
 
-    /**
-     * KST milik satu mahasiswa.
-     *
-     * Urutan kolom: tahunAjaran, semester, kodeMk, namaMk, sks, hurufKelas,
-     * namaDosen, hari, jam, ruang, nilaiHuruf.
-     */
     public List<String[]> findKst(String nim) throws SQLException {
         String sql = "SELECT p.tahun_ajaran, p.semester, mk.kode_mk, mk.nama_mk, mk.sks, "
                 + "k.huruf_kelas, d.nama AS nama_dosen, k.hari, "
@@ -64,12 +51,6 @@ public class PortalDAO {
         return hasil;
     }
 
-    /**
-     * Tugas dari kelas yang diikuti mahasiswa.
-     *
-     * Urutan kolom: tugasId, kodeMk, namaMk, judul, batasKumpul, status, nilaiTugas.
-     * status "Sudah" kalau ada baris pengumpulan_tugas, selain itu "Belum".
-     */
     public List<String[]> findTugas(String nim) throws SQLException {
         String sql = "SELECT t.tugas_id, mk.kode_mk, mk.nama_mk, t.judul, "
                 + "DATE_FORMAT(t.batas_kumpul, '%Y-%m-%d %H:%i') AS batas, "
@@ -105,12 +86,6 @@ public class PortalDAO {
         return hasil;
     }
 
-    /**
-     * Menyimpan atau memperbarui jawaban tugas milik mahasiswa.
-     *
-     * @return jumlah baris yang terpengaruh
-     * @throws IllegalStateException kalau bukan peserta kelas atau batas lewat
-     */
     public int kumpulkanTugas(String nim, int tugasId, String jawaban) throws SQLException {
         String sqlCari = "SELECT krs.krs_id, t.batas_kumpul "
                 + "FROM tugas t "

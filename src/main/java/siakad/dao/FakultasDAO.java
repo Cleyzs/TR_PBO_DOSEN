@@ -9,9 +9,6 @@ import java.util.List;
 import siakad.db.DatabaseConnection;
 import siakad.model.Fakultas;
 
-/**
- * Akses tabel fakultas.
- */
 public class FakultasDAO {
 
     public List<Fakultas> findAll() throws SQLException {

@@ -10,10 +10,6 @@ import siakad.db.DatabaseConnection;
 import siakad.model.Prodi;
 import siakad.util.ComboItem;
 
-/**
- * Akses tabel prodi. findAll memakai JOIN supaya nama fakultas bisa
- * ditampilkan di tabel tanpa query tambahan per baris.
- */
 public class ProdiDAO {
 
     public List<Prodi> findAll() throws SQLException {
@@ -70,7 +66,6 @@ public class ProdiDAO {
         }
     }
 
-    /** Isi combo fakultas: id = fakultas_id sebagai String. */
     public List<ComboItem> findFakultasOptions() throws SQLException {
         String sql = "SELECT fakultas_id, nama FROM fakultas ORDER BY nama";
         List<ComboItem> hasil = new ArrayList<>();

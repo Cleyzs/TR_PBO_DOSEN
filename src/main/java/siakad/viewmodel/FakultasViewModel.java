@@ -9,9 +9,6 @@ import siakad.util.BaseViewModel;
 import siakad.util.DialogUtil;
 import siakad.util.Validator;
 
-/**
- * Logika layar Fakultas: memuat daftar, validasi, simpan, ubah, hapus.
- */
 public class FakultasViewModel extends BaseViewModel {
 
     private final FakultasDAO dao = new FakultasDAO();
@@ -21,7 +18,6 @@ public class FakultasViewModel extends BaseViewModel {
         return items;
     }
 
-    /** Memuat semua fakultas lalu memberi tahu View. */
     public void load() {
         try {
             items = dao.findAll();
