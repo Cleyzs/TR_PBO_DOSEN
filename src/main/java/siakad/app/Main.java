@@ -6,13 +6,6 @@ import javax.swing.SwingUtilities;
 import siakad.db.DatabaseConnection;
 import siakad.view.LoginFrame;
 
-/**
- * Titik masuk aplikasi SIAKAD.
- *
- * Sebelum menampilkan jendela login, aplikasi mencoba koneksi ke database.
- * Kalau gagal, pengguna diberi tahu dan aplikasi berhenti, supaya tidak
- * muncul error aneh jauh di dalam modul lain.
- */
 public class Main {
 
     private Main() {
@@ -20,7 +13,7 @@ public class Main {
 
     public static void main(String[] args) {
         try (Connection conn = DatabaseConnection.getConnection()) {
-            // koneksi berhasil, tidak ada yang perlu dilakukan di sini
+
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null,
                     "Koneksi database gagal.\n"

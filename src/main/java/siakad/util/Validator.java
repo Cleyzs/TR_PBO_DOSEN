@@ -7,13 +7,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.regex.Pattern;
 
-/**
- * Kumpulan pemeriksaan input.
- *
- * Semua method melempar IllegalArgumentException dengan pesan yang sudah
- * siap ditampilkan ke pengguna, jadi ViewModel cukup menangkap exception
- * dan memanggil setMessage(e.getMessage(), true).
- */
 public class Validator {
 
     private static final DateTimeFormatter FORMAT_TANGGAL =
@@ -29,33 +22,18 @@ public class Validator {
     private Validator() {
     }
 
-    /**
-     * Memastikan nilai tidak null dan tidak hanya berisi spasi.
-     *
-     * @throws IllegalArgumentException kalau kosong
-     */
     public static void requireNotBlank(String fieldName, String value) {
         if (value == null || value.trim().isEmpty()) {
             throw new IllegalArgumentException(fieldName + " wajib diisi.");
         }
     }
 
-    /**
-     * Memastikan panjang nilai (setelah di-trim) tidak melebihi batas.
-     *
-     * @throws IllegalArgumentException kalau terlalu panjang
-     */
     public static void requireMaxLength(String fieldName, String value, int max) {
         if (value != null && value.trim().length() > max) {
             throw new IllegalArgumentException(fieldName + " maksimal " + max + " karakter.");
         }
     }
 
-    /**
-     * Mengubah teks menjadi int.
-     *
-     * @throws IllegalArgumentException kalau bukan angka
-     */
     public static int parseInt(String fieldName, String value) {
         if (value == null) {
             throw new IllegalArgumentException(fieldName + " harus berupa angka.");
@@ -67,11 +45,6 @@ public class Validator {
         }
     }
 
-    /**
-     * Mengubah teks menjadi int yang harus lebih besar dari nol.
-     *
-     * @throws IllegalArgumentException kalau bukan angka atau kurang dari 1
-     */
     public static int parsePositiveInt(String fieldName, String value) {
         int angka = parseInt(fieldName, value);
         if (angka <= 0) {
@@ -80,11 +53,6 @@ public class Validator {
         return angka;
     }
 
-    /**
-     * Mengubah teks menjadi double.
-     *
-     * @throws IllegalArgumentException kalau bukan angka
-     */
     public static double parseDouble(String fieldName, String value) {
         if (value == null) {
             throw new IllegalArgumentException(fieldName + " harus berupa angka.");
@@ -96,11 +64,6 @@ public class Validator {
         }
     }
 
-    /**
-     * Mengubah teks menjadi tanggal.
-     *
-     * @throws IllegalArgumentException kalau formatnya bukan yyyy-MM-dd
-     */
     public static LocalDate parseDate(String fieldName, String value) {
         if (value == null) {
             throw new IllegalArgumentException(fieldName + " harus berformat yyyy-MM-dd.");
@@ -112,11 +75,6 @@ public class Validator {
         }
     }
 
-    /**
-     * Mengubah teks menjadi tanggal dan waktu.
-     *
-     * @throws IllegalArgumentException kalau formatnya bukan yyyy-MM-dd HH:mm
-     */
     public static LocalDateTime parseDateTime(String fieldName, String value) {
         if (value == null) {
             throw new IllegalArgumentException(fieldName + " harus berformat yyyy-MM-dd HH:mm.");
@@ -128,11 +86,6 @@ public class Validator {
         }
     }
 
-    /**
-     * Mengubah teks menjadi jam.
-     *
-     * @throws IllegalArgumentException kalau formatnya bukan HH:mm
-     */
     public static LocalTime parseTime(String fieldName, String value) {
         if (value == null) {
             throw new IllegalArgumentException(fieldName + " harus berformat HH:mm.");
@@ -144,10 +97,6 @@ public class Validator {
         }
     }
 
-    /**
-     * Memeriksa apakah nilai hanya berisi angka dengan panjang tertentu.
-     * Kalau length kurang dari atau sama dengan nol, panjangnya tidak diperiksa.
-     */
     public static boolean isDigits(String value, int length) {
         if (value == null) {
             return false;
@@ -167,7 +116,6 @@ public class Validator {
         return true;
     }
 
-    /** Pemeriksaan sederhana bentuk alamat email. */
     public static boolean isEmail(String value) {
         if (value == null) {
             return false;

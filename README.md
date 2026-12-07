@@ -69,8 +69,28 @@ $mvn = 'C:\Program Files\Apache NetBeans\java\maven\bin\mvn.cmd'
 
 Password disimpan sebagai hash `pbkdf2$65536$<salt>$<hash>`, bukan teks biasa.
 
-> **Status A1:** halaman login masih kerangka. Pilih role lalu tekan Login untuk masuk.
-> Pemeriksaan password sebenarnya dikerjakan pada langkah A2.
+> **Status modul A:** login sudah memakai password asli (bukan pilih role). Modul Fakultas,
+> Prodi, Periode, Ruang, Pengelolaan Akun, dan Portal Mahasiswa sudah berfungsi.
+> Panel milik B dan C masih berupa stub sampai anggotanya mengerjakan.
+
+## Uji otomatis modul A
+
+`siakad.dev.DevUjiA` menguji A2–A8 langsung ke database (tanpa GUI): hash password, login,
+CRUD setiap modul, transaksi periode aktif, dan portal mahasiswa. Data uji dibuat lalu
+dihapus sendiri, jadi aman dijalankan berulang.
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Apache NetBeans\jdk'
+$repo = (Get-Location).Path
+$mvn  = 'C:\Program Files\Apache NetBeans\java\maven\bin\mvn.cmd'
+
+& $mvn -q clean compile
+$jar = (Get-ChildItem "$env:USERPROFILE\.m2\repository\org\mariadb\jdbc\mariadb-java-client\3.5.11" -Filter '*.jar' |
+        Where-Object { $_.Name -notmatch 'sources|javadoc' } | Select-Object -First 1).FullName
+& "$env:JAVA_HOME\bin\java.exe" -cp "$repo\target\classes;$jar" siakad.dev.DevUjiA
+```
+
+Hasil yang diharapkan: `HASIL: 76 lulus, 0 gagal`.
 
 ## Struktur proyek
 
@@ -88,6 +108,11 @@ src/main/java/siakad/
   view/       MainFrame, LoginFrame, <Entitas>Panel
   dev/        launcher untuk uji tanpa GUI
 ```
+
+Delapan view milik Anggota A (`LoginFrame`, `MainFrame`, `FakultasPanel`, `ProdiPanel`,
+`PeriodePanel`, `RuangPanel`, `UserPanel`, `PortalMahasiswaPanel`) memakai **Form Editor
+NetBeans**. Setiap file Java punya pasangan `.form`; desain dibuka lewat tab **Design**.
+Panel milik B dan C belum diubah (satu file satu pemilik).
 
 ## Pembagian kerja
 
