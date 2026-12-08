@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="lblMk" min="-2" max="-2" attributes="0"/>
+                          <Component id="cmbMk" min="-2" pref="220" max="-2" attributes="0"/>
+                          <Component id="lblPeriode" min="-2" max="-2" attributes="0"/>
+                          <Component id="cmbPeriode" min="-2" pref="220" max="-2" attributes="0"/>
+                          <Component id="lblDosen" min="-2" max="-2" attributes="0"/>
+                          <Component id="cmbDosen" min="-2" pref="220" max="-2" attributes="0"/>
+                          <Component id="lblRuang" min="-2" max="-2" attributes="0"/>
+                          <Component id="cmbRuang" min="-2" pref="220" max="-2" attributes="0"/>
+                          <Component id="lblHurufKelas" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtHurufKelas" min="-2" pref="120" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="lblHari" min="-2" max="-2" attributes="0"/>
+                          <Component id="cmbHari" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Component id="lblJamMulai" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtJamMulai" min="-2" pref="120" max="-2" attributes="0"/>
+                          <Component id="lblJamSelesai" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtJamSelesai" min="-2" pref="120" max="-2" attributes="0"/>
+                          <Component id="lblKapasitas" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtKapasitas" min="-2" pref="120" max="-2" attributes="0"/>
+                          <Component id="lblJmlPertemuan" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtJmlPertemuan" min="-2" pref="120" max="-2" attributes="0"/>
+                      </Group>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="lblFilter" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="cmbFilterPeriode" min="-2" pref="260" max="-2" attributes="0"/>
+                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                  </Group>
+                  <Component id="scrollData" min="-2" pref="780" max="32767" attributes="0"/>
+                  <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace pref="8" max="32767" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="lblMk" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="cmbMk" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="lblPeriode" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="cmbPeriode" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="lblDosen" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="cmbDosen" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="lblRuang" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="cmbRuang" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="lblHurufKelas" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="txtHurufKelas" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="lblHari" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="cmbHari" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="lblJamMulai" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="txtJamMulai" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="lblJamSelesai" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="txtJamSelesai" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="lblKapasitas" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="txtKapasitas" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="lblJmlPertemuan" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <Component id="txtJmlPertemuan" min="-2" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Group type="102" alignment="0" attributes="0">
+                  <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace type="related" max="-2" attributes="0"/>
+                  <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace type="related" max="-2" attributes="0"/>
+                  <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace type="related" max="-2" attributes="0"/>
+                  <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Group type="102" alignment="0" attributes="0">
+                  <Component id="lblFilter" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace type="related" max="-2" attributes="0"/>
+                  <Component id="cmbFilterPeriode" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <Component id="scrollData" min="-2" pref="220" max="32767" attributes="0"/>
+              <EmptySpace type="related" max="-2" attributes="0"/>
+              <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="lblMk">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Mata Kuliah"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbMk"/>
+    <Component class="javax.swing.JLabel" name="lblPeriode">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Periode"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbPeriode"/>
+    <Component class="javax.swing.JLabel" name="lblDosen">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Dosen"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbDosen"/>
+    <Component class="javax.swing.JLabel" name="lblRuang">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Ruang"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbRuang"/>
+    <Component class="javax.swing.JLabel" name="lblHurufKelas">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Huruf Kelas"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtHurufKelas">
+      <Properties>
+        <Property name="columns" type="int" value="4"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblHari">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Hari"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbHari">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="6">
+            <StringItem index="0" value="Senin"/>
+            <StringItem index="1" value="Selasa"/>
+            <StringItem index="2" value="Rabu"/>
+            <StringItem index="3" value="Kamis"/>
+            <StringItem index="4" value="Jumat"/>
+            <StringItem index="5" value="Sabtu"/>
+          </StringArray>
+        </Property>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblJamMulai">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Jam Mulai (HH:mm)"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtJamMulai">
+      <Properties>
+        <Property name="columns" type="int" value="8"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblJamSelesai">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Jam Selesai (HH:mm)"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtJamSelesai">
+      <Properties>
+        <Property name="columns" type="int" value="8"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblKapasitas">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Kapasitas"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtKapasitas">
+      <Properties>
+        <Property name="columns" type="int" value="5"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblJmlPertemuan">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Jumlah Pertemuan"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtJmlPertemuan">
+      <Properties>
+        <Property name="columns" type="int" value="5"/>
+        <Property name="text" type="java.lang.String" value="16"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnTambah">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Tambah"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnUbah">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Ubah"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnHapus">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Hapus"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnBersihkan">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Bersihkan"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblFilter">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Filter periode:"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbFilterPeriode"/>
+    <Container class="javax.swing.JScrollPane" name="scrollData">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTable" name="tblData">
+          <Properties>
+            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+              <Table columnCount="11" rowCount="0">
+                <Column editable="true" title="ID" type="java.lang.Object"/>
+                <Column editable="true" title="Kode MK" type="java.lang.Object"/>
+                <Column editable="true" title="Nama MK" type="java.lang.Object"/>
+                <Column editable="true" title="Kelas" type="java.lang.Object"/>
+                <Column editable="true" title="Periode" type="java.lang.Object"/>
+                <Column editable="true" title="Dosen" type="java.lang.Object"/>
+                <Column editable="true" title="Ruang" type="java.lang.Object"/>
+                <Column editable="true" title="Hari" type="java.lang.Object"/>
+                <Column editable="true" title="Jam" type="java.lang.Object"/>
+                <Column editable="true" title="Kapasitas" type="java.lang.Object"/>
+                <Column editable="true" title="Pertemuan" type="java.lang.Object"/>
+              </Table>
+            </Property>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JLabel" name="lblStatus">
+      <Properties>
+        <Property name="text" type="java.lang.String" value=" "/>
+      </Properties>
+    </Component>
+  </SubComponents>
+</Form>

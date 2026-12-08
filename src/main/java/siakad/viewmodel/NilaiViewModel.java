@@ -4,6 +4,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import siakad.dao.NilaiDAO;
+import siakad.util.BaseViewModel;
 import siakad.util.ComboItem;
 import siakad.util.DialogUtil;
 import siakad.util.Session;

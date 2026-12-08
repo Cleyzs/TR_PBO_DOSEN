@@ -1,67 +1,61 @@
 package siakad.view;
 
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
+import java.awt.Color;
+import javax.swing.BorderFactory;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
-import siakad.util.ComboItem;
 import siakad.viewmodel.NilaiViewModel;
 
-public class PenilaianPanel extends JPanel {
+public class PenilaianPanel extends javax.swing.JPanel {
 
     private final NilaiViewModel vm = new NilaiViewModel();
-    private final JComboBox<ComboItem> cmbKelas = new JComboBox<>();
-    private final JComboBox<ComboItem> cmbNilai = new JComboBox<>();
-    private final DefaultTableModel tableModel = PanelKit.readOnlyModel("KRS ID", "NIM", "Nama", "Status", "Nilai");
-    private final JTable tblPeserta = new JTable(tableModel);
-    private final JButton btnSimpanNilai = new JButton("Simpan Nilai");
-    private final JLabel lblStatus = new JLabel(" ");
+    private final DefaultTableModel tableModel;
     private boolean memuatKelas = false;
 
     public PenilaianPanel() {
-        setLayout(new BorderLayout(8, 8));
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(new JLabel("Kelas:"));
-        top.add(cmbKelas);
-        add(top, BorderLayout.NORTH);
+        initComponents();
 
+        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+
+        tableModel = new DefaultTableModel(new Object[]{"KRS ID", "NIM", "Nama", "Status",
+            "Nilai"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tblPeserta.setModel(tableModel);
         tblPeserta.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        add(new JScrollPane(tblPeserta), BorderLayout.CENTER);
-        // kolom krsId disembunyikan dari tampilan, datanya tetap ada di model tabel
-        tblPeserta.removeColumn(tblPeserta.getColumnModel().getColumn(0));
+        tblPeserta.getTableHeader().setReorderingAllowed(false);
 
-        JPanel bottom = new JPanel(new BorderLayout());
-        JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        bar.add(new JLabel("Nilai:"));
-        bar.add(cmbNilai);
-        bar.add(btnSimpanNilai);
-        bottom.add(bar, BorderLayout.NORTH);
-        bottom.add(lblStatus, BorderLayout.SOUTH);
-        add(bottom, BorderLayout.SOUTH);
+        tblPeserta.removeColumn(tblPeserta.getColumnModel().getColumn(0));
 
         PanelKit.fill(cmbNilai, vm.getSkalaOptions());
 
         vm.addPropertyChangeListener(evt -> {
             String n = evt.getPropertyName();
-            if ("kelas".equals(n)) refreshKelas();
-            else if ("items".equals(n)) refreshTable();
-            else if ("message".equals(n)) PanelKit.showStatus(lblStatus, vm.getMessage(), vm.isError());
+            if ("kelas".equals(n)) {
+                refreshKelas();
+            } else if ("items".equals(n)) {
+                refreshTable();
+            } else if ("message".equals(n)) {
+                tampilkanPesan();
+            }
         });
 
         cmbKelas.addActionListener(e -> {
-            if (!memuatKelas) vm.loadPeserta(PanelKit.selectedId(cmbKelas));
+            if (!memuatKelas) {
+                vm.loadPeserta(PanelKit.selectedId(cmbKelas));
+            }
         });
 
         btnSimpanNilai.addActionListener(e -> {
-            int row = tblPeserta.getSelectedRow();
-            String krsId = row < 0 ? "" : String.valueOf(tableModel.getValueAt(tblPeserta.convertRowIndexToModel(row), 0));
-            vm.simpanNilai(krsId, PanelKit.selectedId(cmbKelas), PanelKit.selectedId(cmbNilai));
+            int baris = tblPeserta.getSelectedRow();
+            String krsId = baris < 0 ? ""
+                    : String.valueOf(tableModel.getValueAt(
+                            tblPeserta.convertRowIndexToModel(baris), 0));
+            vm.simpanNilai(krsId, PanelKit.selectedId(cmbKelas),
+                    PanelKit.selectedId(cmbNilai));
         });
 
         vm.loadKelas();
@@ -76,6 +70,103 @@ public class PenilaianPanel extends JPanel {
 
     private void refreshTable() {
         tableModel.setRowCount(0);
-        for (String[] r : vm.getPeserta()) tableModel.addRow(r);
+        for (String[] r : vm.getPeserta()) {
+            tableModel.addRow(r);
+        }
     }
+
+    private void tampilkanPesan() {
+        lblStatus.setText(vm.getMessage() == null || vm.getMessage().isEmpty()
+                ? " " : vm.getMessage());
+        lblStatus.setForeground(vm.isError() ? Color.RED : new Color(0x2E7D32));
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        lblKelas = new javax.swing.JLabel();
+        cmbKelas = new javax.swing.JComboBox<>();
+        scrollData = new javax.swing.JScrollPane();
+        tblPeserta = new javax.swing.JTable();
+        lblNilai = new javax.swing.JLabel();
+        cmbNilai = new javax.swing.JComboBox<>();
+        btnSimpanNilai = new javax.swing.JButton();
+        lblStatus = new javax.swing.JLabel();
+
+        lblKelas.setText("Kelas:");
+
+        tblPeserta.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "KRS ID", "NIM", "Nama", "Status", "Nilai"
+            }
+        ));
+        scrollData.setViewportView(tblPeserta);
+
+        lblNilai.setText("Nilai:");
+
+        btnSimpanNilai.setText("Simpan Nilai");
+
+        lblStatus.setText(" ");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblKelas)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 780, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblNilai)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbNilai, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnSimpanNilai))
+                    .addComponent(lblStatus))
+                .addGap(8, 8, 8))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblKelas)
+                    .addComponent(cmbKelas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNilai)
+                    .addComponent(cmbNilai, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSimpanNilai))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblStatus)
+                .addGap(8, 8, 8))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnSimpanNilai;
+    private javax.swing.JComboBox cmbKelas;
+    private javax.swing.JComboBox cmbNilai;
+    private javax.swing.JLabel lblKelas;
+    private javax.swing.JLabel lblNilai;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JScrollPane scrollData;
+    private javax.swing.JTable tblPeserta;
+    // End of variables declaration//GEN-END:variables
 }

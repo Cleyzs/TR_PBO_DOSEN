@@ -1,75 +1,64 @@
 package siakad.view;
 
-import java.awt.BorderLayout;
-import java.awt.GridBagLayout;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
+import java.awt.Color;
+import javax.swing.BorderFactory;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import siakad.model.Dosen;
 import siakad.util.DialogUtil;
 import siakad.viewmodel.DosenViewModel;
 
-public class DosenPanel extends JPanel {
+public class DosenPanel extends javax.swing.JPanel {
 
     private final DosenViewModel vm = new DosenViewModel();
-    private final JTextField txtKodeDosen = new JTextField(12);
-    private final JTextField txtNama = new JTextField(30);
-    private final JComboBox<String> cmbTipe = new JComboBox<>(new String[]{"dosen", "asisten"});
-    private final DefaultTableModel tableModel = PanelKit.readOnlyModel("Kode Dosen", "Nama", "Tipe");
-    private final JTable tblData = new JTable(tableModel);
-    private final JButton btnTambah = new JButton("Tambah");
-    private final JButton btnUbah = new JButton("Ubah");
-    private final JButton btnHapus = new JButton("Hapus");
-    private final JButton btnBersihkan = new JButton("Bersihkan");
-    private final JLabel lblStatus = new JLabel(" ");
+    private final DefaultTableModel tableModel;
 
     public DosenPanel() {
-        setLayout(new BorderLayout(8, 8));
-        JPanel form = new JPanel(new GridBagLayout());
-        PanelKit.addRow(form, 0, "Kode Dosen", txtKodeDosen);
-        PanelKit.addRow(form, 1, "Nama", txtNama);
-        PanelKit.addRow(form, 2, "Tipe", cmbTipe);
-        JPanel top = new JPanel(new BorderLayout());
-        top.add(form, BorderLayout.CENTER);
-        top.add(PanelKit.buttonBar(btnTambah, btnUbah, btnHapus, btnBersihkan), BorderLayout.SOUTH);
-        add(top, BorderLayout.NORTH);
+        initComponents();
 
+        setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+
+        tableModel = new DefaultTableModel(new Object[]{"Kode Dosen", "Nama", "Tipe"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tblData.setModel(tableModel);
         tblData.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        add(new JScrollPane(tblData), BorderLayout.CENTER);
-        add(lblStatus, BorderLayout.SOUTH);
-
-        vm.addPropertyChangeListener(evt -> {
-            if ("items".equals(evt.getPropertyName())) refreshTable();
-            else if ("message".equals(evt.getPropertyName())) tampilkanPesan();
-        });
+        tblData.getTableHeader().setReorderingAllowed(false);
 
         tblData.getSelectionModel().addListSelectionListener(e -> {
-            int row = tblData.getSelectedRow();
-            if (e.getValueIsAdjusting() || row < 0 || row >= vm.getItems().size()) return;
-            Dosen d = vm.getItems().get(row);
-            txtKodeDosen.setText(d.getKodeDosen());
-            txtNama.setText(d.getNama());
-            cmbTipe.setSelectedItem(d.getTipe());
-            txtKodeDosen.setEnabled(false);
+            if (e.getValueIsAdjusting()) {
+                return;
+            }
+            isiFormDariBarisTerpilih();
         });
 
         btnTambah.addActionListener(e -> {
-            if (vm.save(txtKodeDosen.getText(), txtNama.getText(), (String) cmbTipe.getSelectedItem())) bersihkanForm();
+            if (vm.save(txtKodeDosen.getText(), txtNama.getText(),
+                    (String) cmbTipe.getSelectedItem())) {
+                bersihkanForm();
+            }
         });
-        btnUbah.addActionListener(e ->
-                vm.update(txtKodeDosen.getText(), txtNama.getText(), (String) cmbTipe.getSelectedItem()));
+        btnUbah.addActionListener(e -> vm.update(txtKodeDosen.getText(), txtNama.getText(),
+                (String) cmbTipe.getSelectedItem()));
         btnHapus.addActionListener(e -> {
-            if (DialogUtil.confirm(this, "Hapus dosen yang dipilih?") && vm.delete(txtKodeDosen.getText())) {
+            if (DialogUtil.confirm(this, "Hapus dosen yang dipilih?")
+                    && vm.delete(txtKodeDosen.getText())) {
                 bersihkanForm();
             }
         });
         btnBersihkan.addActionListener(e -> bersihkanForm());
+
+        vm.addPropertyChangeListener(evt -> {
+            if ("items".equals(evt.getPropertyName())) {
+                refreshTable();
+            }
+            if ("message".equals(evt.getPropertyName())) {
+                tampilkanPesan();
+            }
+        });
 
         vm.load();
     }
@@ -81,13 +70,155 @@ public class DosenPanel extends JPanel {
         }
     }
 
-    private void tampilkanPesan() { PanelKit.showStatus(lblStatus, vm.getMessage(), vm.isError()); }
+    private void isiFormDariBarisTerpilih() {
+        int baris = tblData.getSelectedRow();
+        if (baris < 0 || baris >= vm.getItems().size()) {
+            return;
+        }
+        Dosen d = vm.getItems().get(baris);
+        txtKodeDosen.setText(d.getKodeDosen());
+        txtNama.setText(d.getNama());
+        cmbTipe.setSelectedItem(d.getTipe());
+        txtKodeDosen.setEnabled(false);
+    }
 
     private void bersihkanForm() {
-        tblData.clearSelection();
         txtKodeDosen.setText("");
         txtNama.setText("");
         cmbTipe.setSelectedIndex(0);
         txtKodeDosen.setEnabled(true);
+        tblData.clearSelection();
+        txtKodeDosen.requestFocusInWindow();
     }
+
+    private void tampilkanPesan() {
+        lblStatus.setText(vm.getMessage() == null || vm.getMessage().isEmpty()
+                ? " " : vm.getMessage());
+        lblStatus.setForeground(vm.isError() ? Color.RED : new Color(0x2E7D32));
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        lblKodeDosen = new javax.swing.JLabel();
+        txtKodeDosen = new javax.swing.JTextField();
+        lblNama = new javax.swing.JLabel();
+        txtNama = new javax.swing.JTextField();
+        lblTipe = new javax.swing.JLabel();
+        cmbTipe = new javax.swing.JComboBox<>();
+        btnTambah = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        btnBersihkan = new javax.swing.JButton();
+        scrollData = new javax.swing.JScrollPane();
+        tblData = new javax.swing.JTable();
+        lblStatus = new javax.swing.JLabel();
+
+        lblKodeDosen.setText("Kode Dosen");
+
+        txtKodeDosen.setColumns(10);
+
+        lblNama.setText("Nama");
+
+        txtNama.setColumns(28);
+
+        lblTipe.setText("Tipe");
+
+        cmbTipe.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "dosen", "asisten" }));
+
+        btnTambah.setText("Tambah");
+
+        btnUbah.setText("Ubah");
+
+        btnHapus.setText("Hapus");
+
+        btnBersihkan.setText("Bersihkan");
+
+        tblData.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Kode Dosen", "Nama", "Tipe"
+            }
+        ));
+        scrollData.setViewportView(tblData);
+
+        lblStatus.setText(" ");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblKodeDosen)
+                    .addComponent(txtKodeDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblNama)
+                    .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblTipe)
+                    .addComponent(cmbTipe, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnTambah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUbah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHapus)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBersihkan))
+                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
+                    .addComponent(lblStatus))
+                .addGap(8, 8, 8))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(lblKodeDosen)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtKodeDosen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblNama)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblTipe)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbTipe, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTambah)
+                    .addComponent(btnUbah)
+                    .addComponent(btnHapus)
+                    .addComponent(btnBersihkan))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblStatus)
+                .addGap(8, 8, 8))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBersihkan;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JComboBox cmbTipe;
+    private javax.swing.JLabel lblKodeDosen;
+    private javax.swing.JLabel lblNama;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblTipe;
+    private javax.swing.JScrollPane scrollData;
+    private javax.swing.JTable tblData;
+    private javax.swing.JTextField txtKodeDosen;
+    private javax.swing.JTextField txtNama;
+    // End of variables declaration//GEN-END:variables
 }

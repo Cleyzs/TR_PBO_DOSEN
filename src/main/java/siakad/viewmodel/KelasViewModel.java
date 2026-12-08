@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 import siakad.dao.KelasDAO;
 import siakad.model.Kelas;
+import siakad.util.BaseViewModel;
 import siakad.util.ComboItem;
 import siakad.util.DialogUtil;
 import siakad.util.Validator;

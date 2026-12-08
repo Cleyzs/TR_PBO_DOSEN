@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import siakad.dao.KelasDAO;
 import siakad.dao.NilaiDAO;
+import siakad.util.BaseViewModel;
 import siakad.util.ComboItem;
 import siakad.util.DialogUtil;
 

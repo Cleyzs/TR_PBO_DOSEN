@@ -54,8 +54,4 @@ public class DosenDAO {
             return ps.executeUpdate();
         }
     }
-
-    public List<Dosen> findAll() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
 }

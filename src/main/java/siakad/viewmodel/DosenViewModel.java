@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import siakad.dao.DosenDAO;
 import siakad.model.Dosen;
+import siakad.util.BaseViewModel;
 import siakad.util.DialogUtil;
 
 public class DosenViewModel extends BaseViewModel {
@@ -77,13 +78,5 @@ public class DosenViewModel extends BaseViewModel {
             setMessage(DialogUtil.translateSql(e, "Dosen masih mengajar kelas, menjadi dosen wali, atau punya akun."), true);
         }
         return false;
-    }
-
-    private void firePropertyChange(String items, Object object, List<Dosen> items0) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    private void setMessage(String translateSql, boolean b) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }
