@@ -142,4 +142,10 @@ public class PortalDosenPanel extends javax.swing.JPanel {
     private javax.swing.JTable tblKelas;
     private javax.swing.JTable tblPeserta;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
+    }
 }

@@ -165,17 +165,17 @@ public class JadwalPanel extends javax.swing.JPanel {
     private void initComponents() {
 
         lblMk = new javax.swing.JLabel();
-        cmbMk = new javax.swing.JComboBox<>();
+        cmbMk = new javax.swing.JComboBox();
         lblPeriode = new javax.swing.JLabel();
-        cmbPeriode = new javax.swing.JComboBox<>();
+        cmbPeriode = new javax.swing.JComboBox();
         lblDosen = new javax.swing.JLabel();
-        cmbDosen = new javax.swing.JComboBox<>();
+        cmbDosen = new javax.swing.JComboBox();
         lblRuang = new javax.swing.JLabel();
-        cmbRuang = new javax.swing.JComboBox<>();
+        cmbRuang = new javax.swing.JComboBox();
         lblHurufKelas = new javax.swing.JLabel();
         txtHurufKelas = new javax.swing.JTextField();
         lblHari = new javax.swing.JLabel();
-        cmbHari = new javax.swing.JComboBox<>();
+        cmbHari = new javax.swing.JComboBox();
         lblJamMulai = new javax.swing.JLabel();
         txtJamMulai = new javax.swing.JTextField();
         lblJamSelesai = new javax.swing.JLabel();
@@ -189,7 +189,7 @@ public class JadwalPanel extends javax.swing.JPanel {
         btnHapus = new javax.swing.JButton();
         btnBersihkan = new javax.swing.JButton();
         lblFilter = new javax.swing.JLabel();
-        cmbFilterPeriode = new javax.swing.JComboBox<>();
+        cmbFilterPeriode = new javax.swing.JComboBox();
         scrollData = new javax.swing.JScrollPane();
         tblData = new javax.swing.JTable();
         lblStatus = new javax.swing.JLabel();
@@ -208,7 +208,7 @@ public class JadwalPanel extends javax.swing.JPanel {
 
         lblHari.setText("Hari");
 
-        cmbHari.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu" }));
+        cmbHari.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu" }));
 
         lblJamMulai.setText("Jam Mulai (HH:mm)");
 
@@ -256,46 +256,49 @@ public class JadwalPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(8, 8, 8)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrollData, javax.swing.GroupLayout.PREFERRED_SIZE, 780, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblMk)
-                            .addComponent(cmbMk, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblPeriode)
-                            .addComponent(cmbPeriode, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblDosen)
-                            .addComponent(cmbDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblRuang)
-                            .addComponent(cmbRuang, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblHurufKelas)
-                            .addComponent(txtHurufKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblHari)
-                            .addComponent(cmbHari, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblJamMulai)
-                            .addComponent(txtJamMulai, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblJamSelesai)
-                            .addComponent(txtJamSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblKapasitas)
-                            .addComponent(txtKapasitas, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblJmlPertemuan)
-                            .addComponent(txtJmlPertemuan, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnTambah)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnUbah)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnHapus)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnBersihkan))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblFilter)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmbFilterPeriode, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 780, Short.MAX_VALUE)
-                    .addComponent(lblStatus))
-                .addGap(8, 8, 8))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblMk)
+                                    .addComponent(cmbMk, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblPeriode)
+                                    .addComponent(cmbPeriode, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblDosen)
+                                    .addComponent(cmbDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblRuang)
+                                    .addComponent(cmbRuang, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblHurufKelas)
+                                    .addComponent(txtHurufKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblHari)
+                                    .addComponent(cmbHari, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblJamMulai)
+                                    .addComponent(txtJamMulai, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblJamSelesai)
+                                    .addComponent(txtJamSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(lblKapasitas)
+                                        .addComponent(txtKapasitas, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(lblJmlPertemuan)
+                                        .addComponent(txtJmlPertemuan, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnTambah)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnUbah)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnHapus)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnBersihkan))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblFilter)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(cmbFilterPeriode, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(lblStatus))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -349,11 +352,11 @@ public class JadwalPanel extends javax.swing.JPanel {
                     .addComponent(btnHapus)
                     .addComponent(btnBersihkan))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblFilter)
-                    .addComponent(cmbFilterPeriode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(lblFilter)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbFilterPeriode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
+                .addComponent(scrollData, javax.swing.GroupLayout.PREFERRED_SIZE, 220, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblStatus)
                 .addGap(8, 8, 8))
@@ -391,4 +394,10 @@ public class JadwalPanel extends javax.swing.JPanel {
     private javax.swing.JTextField txtJmlPertemuan;
     private javax.swing.JTextField txtKapasitas;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
+    }
 }

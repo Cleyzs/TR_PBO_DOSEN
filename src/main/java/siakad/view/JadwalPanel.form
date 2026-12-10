@@ -19,50 +19,56 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" alignment="0" attributes="0">
+                  <Component id="scrollData" min="-2" pref="780" max="32767" attributes="0"/>
+                  <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lblMk" min="-2" max="-2" attributes="0"/>
-                          <Component id="cmbMk" min="-2" pref="220" max="-2" attributes="0"/>
-                          <Component id="lblPeriode" min="-2" max="-2" attributes="0"/>
-                          <Component id="cmbPeriode" min="-2" pref="220" max="-2" attributes="0"/>
-                          <Component id="lblDosen" min="-2" max="-2" attributes="0"/>
-                          <Component id="cmbDosen" min="-2" pref="220" max="-2" attributes="0"/>
-                          <Component id="lblRuang" min="-2" max="-2" attributes="0"/>
-                          <Component id="cmbRuang" min="-2" pref="220" max="-2" attributes="0"/>
-                          <Component id="lblHurufKelas" min="-2" max="-2" attributes="0"/>
-                          <Component id="txtHurufKelas" min="-2" pref="120" max="-2" attributes="0"/>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="lblMk" min="-2" max="-2" attributes="0"/>
+                                  <Component id="cmbMk" min="-2" pref="220" max="-2" attributes="0"/>
+                                  <Component id="lblPeriode" min="-2" max="-2" attributes="0"/>
+                                  <Component id="cmbPeriode" min="-2" pref="220" max="-2" attributes="0"/>
+                                  <Component id="lblDosen" min="-2" max="-2" attributes="0"/>
+                                  <Component id="cmbDosen" min="-2" pref="220" max="-2" attributes="0"/>
+                                  <Component id="lblRuang" min="-2" max="-2" attributes="0"/>
+                                  <Component id="cmbRuang" min="-2" pref="220" max="-2" attributes="0"/>
+                                  <Component id="lblHurufKelas" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtHurufKelas" min="-2" pref="120" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="lblHari" min="-2" max="-2" attributes="0"/>
+                                  <Component id="cmbHari" min="-2" pref="200" max="-2" attributes="0"/>
+                                  <Component id="lblJamMulai" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtJamMulai" min="-2" pref="120" max="-2" attributes="0"/>
+                                  <Component id="lblJamSelesai" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtJamSelesai" min="-2" pref="120" max="-2" attributes="0"/>
+                                  <Group type="103" alignment="0" groupAlignment="0" attributes="0">
+                                      <Component id="lblKapasitas" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="txtKapasitas" alignment="0" min="-2" pref="120" max="-2" attributes="0"/>
+                                      <Component id="lblJmlPertemuan" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="txtJmlPertemuan" alignment="0" min="-2" pref="120" max="-2" attributes="0"/>
+                                  </Group>
+                              </Group>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="lblFilter" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="cmbFilterPeriode" min="-2" pref="260" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="lblHari" min="-2" max="-2" attributes="0"/>
-                          <Component id="cmbHari" min="-2" pref="200" max="-2" attributes="0"/>
-                          <Component id="lblJamMulai" min="-2" max="-2" attributes="0"/>
-                          <Component id="txtJamMulai" min="-2" pref="120" max="-2" attributes="0"/>
-                          <Component id="lblJamSelesai" min="-2" max="-2" attributes="0"/>
-                          <Component id="txtJamSelesai" min="-2" pref="120" max="-2" attributes="0"/>
-                          <Component id="lblKapasitas" min="-2" max="-2" attributes="0"/>
-                          <Component id="txtKapasitas" min="-2" pref="120" max="-2" attributes="0"/>
-                          <Component id="lblJmlPertemuan" min="-2" max="-2" attributes="0"/>
-                          <Component id="txtJmlPertemuan" min="-2" pref="120" max="-2" attributes="0"/>
-                      </Group>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
-                      <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
-                      <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
-                      <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
-                      <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
-                      <Component id="lblFilter" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
-                      <Component id="cmbFilterPeriode" min="-2" pref="260" max="-2" attributes="0"/>
                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                   </Group>
-                  <Component id="scrollData" min="-2" pref="780" max="32767" attributes="0"/>
-                  <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace pref="8" max="32767" attributes="0"/>
           </Group>
@@ -75,66 +81,61 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="lblMk" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="cmbMk" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblPeriode" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="cmbPeriode" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblDosen" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="cmbDosen" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblRuang" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="cmbRuang" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblHurufKelas" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="txtHurufKelas" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="lblHari" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="cmbHari" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblJamMulai" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="txtJamMulai" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblJamSelesai" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="txtJamSelesai" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblKapasitas" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="txtKapasitas" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblJmlPertemuan" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="txtJmlPertemuan" min="-2" max="-2" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Group type="102" alignment="0" attributes="0">
-                  <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="btnTambah" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnUbah" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnHapus" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnBersihkan" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Group type="102" alignment="0" attributes="0">
-                  <Component id="lblFilter" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="cmbFilterPeriode" min="-2" max="-2" attributes="0"/>
-              </Group>
+              <Component id="lblFilter" min="-2" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="cmbFilterPeriode" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="scrollData" min="-2" pref="220" max="32767" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
           </Group>
@@ -147,25 +148,29 @@
         <Property name="text" type="java.lang.String" value="Mata Kuliah"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="cmbMk"/>
+    <Component class="javax.swing.JComboBox" name="cmbMk">
+    </Component>
     <Component class="javax.swing.JLabel" name="lblPeriode">
       <Properties>
         <Property name="text" type="java.lang.String" value="Periode"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="cmbPeriode"/>
+    <Component class="javax.swing.JComboBox" name="cmbPeriode">
+    </Component>
     <Component class="javax.swing.JLabel" name="lblDosen">
       <Properties>
         <Property name="text" type="java.lang.String" value="Dosen"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="cmbDosen"/>
+    <Component class="javax.swing.JComboBox" name="cmbDosen">
+    </Component>
     <Component class="javax.swing.JLabel" name="lblRuang">
       <Properties>
         <Property name="text" type="java.lang.String" value="Ruang"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="cmbRuang"/>
+    <Component class="javax.swing.JComboBox" name="cmbRuang">
+    </Component>
     <Component class="javax.swing.JLabel" name="lblHurufKelas">
       <Properties>
         <Property name="text" type="java.lang.String" value="Huruf Kelas"/>
@@ -261,7 +266,8 @@
         <Property name="text" type="java.lang.String" value="Filter periode:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="cmbFilterPeriode"/>
+    <Component class="javax.swing.JComboBox" name="cmbFilterPeriode">
+    </Component>
     <Container class="javax.swing.JScrollPane" name="scrollData">
       <AuxValues>
         <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>

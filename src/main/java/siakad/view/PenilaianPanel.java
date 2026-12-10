@@ -169,4 +169,10 @@ public class PenilaianPanel extends javax.swing.JPanel {
     private javax.swing.JScrollPane scrollData;
     private javax.swing.JTable tblPeserta;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
+    }
 }

@@ -197,4 +197,10 @@ public class RuangPanel extends javax.swing.JPanel {
     private javax.swing.JTextField txtKapasitas;
     private javax.swing.JTextField txtKodeRuang;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
+    }
 }

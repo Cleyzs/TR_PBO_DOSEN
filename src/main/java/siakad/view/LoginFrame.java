@@ -1,6 +1,7 @@
 package siakad.view;
 
 import java.awt.Color;
+import siakad.util.UiTheme;
 import siakad.viewmodel.LoginViewModel;
 
 public class LoginFrame extends javax.swing.JFrame {
@@ -8,11 +9,20 @@ public class LoginFrame extends javax.swing.JFrame {
     private final LoginViewModel vm = new LoginViewModel();
 
     public LoginFrame() {
+        UiTheme.installDefaults();
         initComponents();
 
         setTitle("SIAKAD - Login");
         setLocationRelativeTo(null);
         getRootPane().setDefaultButton(btnLogin);
+
+        UiTheme.applyTheme(this);
+        lblJudul.setForeground(UiTheme.PRIMARY);
+        UiTheme.strong(lblUsername);
+        UiTheme.strong(lblPassword);
+        UiTheme.field(txtUsername);
+        UiTheme.field(pwdPassword);
+        UiTheme.primaryButton(btnLogin);
 
         btnLogin.addActionListener(e -> cobaLogin());
         pwdPassword.addActionListener(e -> cobaLogin());
@@ -20,7 +30,7 @@ public class LoginFrame extends javax.swing.JFrame {
         vm.addPropertyChangeListener(evt -> {
             if ("message".equals(evt.getPropertyName())) {
                 lblPesan.setText(vm.getMessage());
-                lblPesan.setForeground(vm.isError() ? Color.RED : new Color(0x2E7D32));
+                lblPesan.setForeground(vm.isError() ? UiTheme.CHIP_ERR_FG : UiTheme.CHIP_OK_FG);
             }
         });
     }
@@ -118,4 +128,10 @@ public class LoginFrame extends javax.swing.JFrame {
     private javax.swing.JPasswordField pwdPassword;
     private javax.swing.JTextField txtUsername;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
+    }
 }

@@ -220,4 +220,10 @@ public class MataKuliahPanel extends javax.swing.JPanel {
     private javax.swing.JTextField txtNamaMk;
     private javax.swing.JTextField txtSks;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
+    }
 }

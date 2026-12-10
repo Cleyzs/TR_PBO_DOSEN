@@ -48,6 +48,13 @@ public class RekapStudiPanel extends javax.swing.JPanel {
 
         btnTampilkan.addActionListener(e -> vm.hitung(PanelKit.selectedId(cmbMahasiswa),
                 PanelKit.selectedId(cmbPeriode)));
+
+        // Langsung tampilkan data mahasiswa pertama supaya panel tidak kosong
+        // saat dibuka (pengguna tidak perlu menekan Tampilkan lebih dulu).
+        if (cmbMahasiswa.getItemCount() > 0) {
+            cmbMahasiswa.setSelectedIndex(0);
+            vm.hitung(PanelKit.selectedId(cmbMahasiswa), PanelKit.selectedId(cmbPeriode));
+        }
     }
 
     private void refresh() {
@@ -167,4 +174,10 @@ public class RekapStudiPanel extends javax.swing.JPanel {
     private javax.swing.JScrollPane scrollData;
     private javax.swing.JTable tblNilai;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
+    }
 }

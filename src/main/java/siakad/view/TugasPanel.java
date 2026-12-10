@@ -1,95 +1,106 @@
 package siakad.view;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.GridLayout;
-import java.awt.Insets;
 import java.time.format.DateTimeFormatter;
 import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
-import javax.swing.JTable;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import siakad.model.Tugas;
 import siakad.util.ComboItem;
 import siakad.util.DialogUtil;
 import siakad.util.Session;
+import siakad.util.UiTheme;
 import siakad.viewmodel.TugasViewModel;
 
-public class TugasPanel extends JPanel {
+public class TugasPanel extends javax.swing.JPanel {
+
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private final TugasViewModel vm = new TugasViewModel();
 
-    private JComboBox<ComboItem> cmbKelas;
-    private JLabel lblRoleInfo;
-    private JTextField txtJudul;
-    private JTextArea txaDeskripsi;
-    private JTextField txtBatasKumpul;
-
-    private JTable tblTugas;
     private DefaultTableModel tugasModel;
-    private JTable tblPeserta;
     private DefaultTableModel pesertaModel;
-
-    private JButton btnTambah;
-    private JButton btnUbah;
-    private JButton btnHapus;
-    private JButton btnBersihkan;
-
-    private JTable tblPengumpulan;
     private DefaultTableModel pengumpulanModel;
-    private JTable tblBelumKumpul;
     private DefaultTableModel belumKumpulModel;
-    private JTextField txtNilaiTugas;
-    private JButton btnBeriNilai;
-
-    private JLabel lblStatus;
 
     public TugasPanel() {
         initComponents();
-        bindViewModel();
-        vm.loadKelasOptions();
-    }
 
-    private void initComponents() {
-        setLayout(new BorderLayout(10, 10));
+        UiTheme.background(this);
         setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
 
-        JPanel pnlTop = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
-        pnlTop.setBorder(BorderFactory.createTitledBorder("Pilih Kelas Kuliah"));
-        pnlTop.add(new JLabel("Kelas:"));
-        cmbKelas = new JComboBox<>();
-        pnlTop.add(cmbKelas);
+        UiTheme.sectionTitle(pnlTop, "Pilih Kelas Kuliah");
+        UiTheme.sectionTitle(pnlForm, "Form Tugas");
+        UiTheme.sectionTitle(scrollTugas, "Daftar Tugas (klik baris untuk ubah/nilai)");
+        UiTheme.sectionTitle(scrollPeserta, "Peserta Kuliah Kelas Ini");
+        UiTheme.sectionTitle(scrollPengumpulan, "Sudah Mengumpulkan Tugas");
+        UiTheme.sectionTitle(scrollBelum, "Belum Mengumpulkan Tugas");
 
-        lblRoleInfo = new JLabel();
+        UiTheme.strong(lblKelas);
+        UiTheme.combo(cmbKelas);
+        UiTheme.muted(lblRoleInfo);
+        UiTheme.strong(lblJudul);
+        UiTheme.strong(lblBatas);
+        UiTheme.strong(lblDeskripsi);
+        UiTheme.strong(lblNilai);
+        UiTheme.field(txtJudul);
+        UiTheme.field(txtBatasKumpul);
+        UiTheme.field(txtNilaiTugas);
+        UiTheme.field(txaDeskripsi);
+        UiTheme.styleTextAreaScroll(scrollDeskripsi);
+        UiTheme.primaryButton(btnTambah);
+        UiTheme.primaryButton(btnUbah);
+        UiTheme.dangerButton(btnHapus);
+        UiTheme.ghostButton(btnBersihkan);
+        UiTheme.primaryButton(btnBeriNilai);
+        UiTheme.tabbedPane(tabs);
+        UiTheme.statusChip(lblStatus, "Siap.");
+
         lblRoleInfo.setFont(lblRoleInfo.getFont().deriveFont(Font.ITALIC));
         if ("dosen".equalsIgnoreCase(Session.getRole())) {
-            lblRoleInfo.setText("  (Mode Dosen: " + Session.getKodeDosen() + ")");
+            lblRoleInfo.setText("(Mode Dosen: " + Session.getKodeDosen() + ")");
         } else {
-            lblRoleInfo.setText("  (Mode Admin: Semua Kelas)");
+            lblRoleInfo.setText("(Mode Admin: Semua Kelas)");
         }
-        pnlTop.add(lblRoleInfo);
-        add(pnlTop, BorderLayout.NORTH);
 
-        JTabbedPane tabs = new JTabbedPane();
-        tabs.addTab("1. Kelola Tugas & Peserta Kelas", buildTabTugas());
-        tabs.addTab("2. Pengumpulan & Nilai Tugas", buildTabPengumpulan());
-        add(tabs, BorderLayout.CENTER);
+        tugasModel = new DefaultTableModel(new String[]{"ID", "Judul", "Batas Kumpul", "Dibuat"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tblTugas.setModel(tugasModel);
+        tblTugas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        lblStatus = new JLabel("Siap.");
-        lblStatus.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
-        add(lblStatus, BorderLayout.SOUTH);
+        pesertaModel = new DefaultTableModel(new String[]{"NIM", "Nama", "Status"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tblPeserta.setModel(pesertaModel);
+
+        pengumpulanModel = new DefaultTableModel(
+                new String[]{"ID", "NIM", "Nama", "Waktu Kumpul", "Status", "Nilai", "Jawaban"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tblPengumpulan.setModel(pengumpulanModel);
+        tblPengumpulan.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+        belumKumpulModel = new DefaultTableModel(new String[]{"NIM", "Nama"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tblBelumKumpul.setModel(belumKumpulModel);
+
+        UiTheme.zebraTables(tblTugas, tblPeserta, tblPengumpulan, tblBelumKumpul);
+        tblTugas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        tblPengumpulan.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         cmbKelas.addActionListener(e -> {
             ComboItem item = (ComboItem) cmbKelas.getSelectedItem();
@@ -98,79 +109,6 @@ public class TugasPanel extends JPanel {
                 vm.loadByKelas(item.getId());
             }
         });
-    }
-
-    private JPanel buildTabTugas() {
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
-
-        JPanel pnlForm = new JPanel(new GridBagLayout());
-        pnlForm.setBorder(BorderFactory.createTitledBorder("Form Tugas"));
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(4, 6, 4, 6);
-        gbc.anchor = GridBagConstraints.WEST;
-
-        gbc.gridx = 0; gbc.gridy = 0;
-        pnlForm.add(new JLabel("Judul Tugas:"), gbc);
-        gbc.gridx = 1; gbc.fill = GridBagConstraints.HORIZONTAL; gbc.weightx = 1.0;
-        txtJudul = new JTextField(30);
-        pnlForm.add(txtJudul, gbc);
-
-        gbc.gridx = 0; gbc.gridy = 1; gbc.fill = GridBagConstraints.NONE; gbc.weightx = 0;
-        pnlForm.add(new JLabel("Batas Kumpul (yyyy-MM-dd HH:mm):"), gbc);
-        gbc.gridx = 1; gbc.fill = GridBagConstraints.HORIZONTAL; gbc.weightx = 1.0;
-        txtBatasKumpul = new JTextField(20);
-        pnlForm.add(txtBatasKumpul, gbc);
-
-        gbc.gridx = 0; gbc.gridy = 2; gbc.fill = GridBagConstraints.NONE; gbc.weightx = 0;
-        pnlForm.add(new JLabel("Deskripsi:"), gbc);
-        gbc.gridx = 1; gbc.fill = GridBagConstraints.BOTH; gbc.weightx = 1.0;
-        txaDeskripsi = new JTextArea(3, 30);
-        pnlForm.add(new JScrollPane(txaDeskripsi), gbc);
-
-        JPanel pnlBtns = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
-        btnTambah = new JButton("Tambah");
-        btnUbah = new JButton("Ubah");
-        btnHapus = new JButton("Hapus");
-        btnBersihkan = new JButton("Bersihkan");
-        pnlBtns.add(btnTambah);
-        pnlBtns.add(btnUbah);
-        pnlBtns.add(btnHapus);
-        pnlBtns.add(btnBersihkan);
-
-        gbc.gridx = 1; gbc.gridy = 3; gbc.fill = GridBagConstraints.HORIZONTAL;
-        pnlForm.add(pnlBtns, gbc);
-
-        panel.add(pnlForm, BorderLayout.NORTH);
-
-        JPanel pnlTables = new JPanel(new GridLayout(1, 2, 10, 10));
-
-        JPanel pnlTblTugas = new JPanel(new BorderLayout());
-        pnlTblTugas.setBorder(BorderFactory.createTitledBorder("Daftar Tugas (Klik baris untuk ubah/nilai)"));
-        tugasModel = new DefaultTableModel(new String[]{"ID", "Judul", "Batas Kumpul", "Dibuat"}, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-        tblTugas = new JTable(tugasModel);
-        tblTugas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        pnlTblTugas.add(new JScrollPane(tblTugas), BorderLayout.CENTER);
-
-        JPanel pnlTblPeserta = new JPanel(new BorderLayout());
-        pnlTblPeserta.setBorder(BorderFactory.createTitledBorder("Peserta Kuliah Kelas Ini"));
-        pesertaModel = new DefaultTableModel(new String[]{"NIM", "Nama", "Status"}, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-        tblPeserta = new JTable(pesertaModel);
-        pnlTblPeserta.add(new JScrollPane(tblPeserta), BorderLayout.CENTER);
-
-        pnlTables.add(pnlTblTugas);
-        pnlTables.add(pnlTblPeserta);
-        panel.add(pnlTables, BorderLayout.CENTER);
 
         btnTambah.addActionListener(e -> {
             if (vm.save(txtJudul.getText(), txaDeskripsi.getText(), txtBatasKumpul.getText())) {
@@ -215,51 +153,6 @@ public class TugasPanel extends JPanel {
             }
         });
 
-        return panel;
-    }
-
-    private JPanel buildTabPengumpulan() {
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
-
-        JPanel pnlTables = new JPanel(new GridLayout(2, 1, 10, 10));
-
-        JPanel pnlSudah = new JPanel(new BorderLayout());
-        pnlSudah.setBorder(BorderFactory.createTitledBorder("Sudah Mengumpulkan Tugas"));
-        pengumpulanModel = new DefaultTableModel(
-            new String[]{"ID", "NIM", "Nama", "Waktu Kumpul", "Status", "Nilai", "Jawaban"}, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-        tblPengumpulan = new JTable(pengumpulanModel);
-        tblPengumpulan.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        pnlSudah.add(new JScrollPane(tblPengumpulan), BorderLayout.CENTER);
-
-        JPanel pnlNilai = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
-        pnlNilai.add(new JLabel("Nilai Tugas (0 - 100):"));
-        txtNilaiTugas = new JTextField(10);
-        btnBeriNilai = new JButton("Simpan Nilai");
-        pnlNilai.add(txtNilaiTugas);
-        pnlNilai.add(btnBeriNilai);
-        pnlSudah.add(pnlNilai, BorderLayout.SOUTH);
-
-        JPanel pnlBelum = new JPanel(new BorderLayout());
-        pnlBelum.setBorder(BorderFactory.createTitledBorder("Belum Mengumpulkan Tugas"));
-        belumKumpulModel = new DefaultTableModel(new String[]{"NIM", "Nama"}, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-        tblBelumKumpul = new JTable(belumKumpulModel);
-        pnlBelum.add(new JScrollPane(tblBelumKumpul), BorderLayout.CENTER);
-
-        pnlTables.add(pnlSudah);
-        pnlTables.add(pnlBelum);
-        panel.add(pnlTables, BorderLayout.CENTER);
-
         tblPengumpulan.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 int row = tblPengumpulan.getSelectedRow();
@@ -276,7 +169,8 @@ public class TugasPanel extends JPanel {
             vm.beriNilai(pengumpulanId, txtNilaiTugas.getText());
         });
 
-        return panel;
+        bindViewModel();
+        vm.loadKelasOptions();
     }
 
     private void bersihkanForm() {
@@ -324,10 +218,330 @@ public class TugasPanel extends JPanel {
                     }
                     break;
                 case "message":
-                    lblStatus.setText(vm.getMessage());
-                    lblStatus.setForeground(vm.isError() ? Color.RED : new Color(0, 128, 0));
+                    UiTheme.status(lblStatus, vm.getMessage(), vm.isError());
                     break;
             }
         });
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        pnlTop = new javax.swing.JPanel();
+        lblKelas = new javax.swing.JLabel();
+        cmbKelas = new javax.swing.JComboBox();
+        lblRoleInfo = new javax.swing.JLabel();
+        tabs = new javax.swing.JTabbedPane();
+        panelTabTugas = new javax.swing.JPanel();
+        pnlForm = new javax.swing.JPanel();
+        lblJudul = new javax.swing.JLabel();
+        txtJudul = new javax.swing.JTextField();
+        lblBatas = new javax.swing.JLabel();
+        txtBatasKumpul = new javax.swing.JTextField();
+        lblDeskripsi = new javax.swing.JLabel();
+        scrollDeskripsi = new javax.swing.JScrollPane();
+        txaDeskripsi = new javax.swing.JTextArea();
+        btnTambah = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
+        btnBersihkan = new javax.swing.JButton();
+        scrollTugas = new javax.swing.JScrollPane();
+        tblTugas = new javax.swing.JTable();
+        scrollPeserta = new javax.swing.JScrollPane();
+        tblPeserta = new javax.swing.JTable();
+        panelTabPengumpulan = new javax.swing.JPanel();
+        scrollPengumpulan = new javax.swing.JScrollPane();
+        tblPengumpulan = new javax.swing.JTable();
+        lblNilai = new javax.swing.JLabel();
+        txtNilaiTugas = new javax.swing.JTextField();
+        btnBeriNilai = new javax.swing.JButton();
+        scrollBelum = new javax.swing.JScrollPane();
+        tblBelumKumpul = new javax.swing.JTable();
+        lblStatus = new javax.swing.JLabel();
+
+        lblKelas.setText("Kelas:");
+
+        lblRoleInfo.setText(" ");
+
+        javax.swing.GroupLayout pnlTopLayout = new javax.swing.GroupLayout(pnlTop);
+        pnlTop.setLayout(pnlTopLayout);
+        pnlTopLayout.setHorizontalGroup(
+            pnlTopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTopLayout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addComponent(lblKelas)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbKelas, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblRoleInfo)
+                .addContainerGap(10, Short.MAX_VALUE))
+        );
+        pnlTopLayout.setVerticalGroup(
+            pnlTopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTopLayout.createSequentialGroup()
+                .addGap(6, 6, 6)
+                .addGroup(pnlTopLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblKelas)
+                    .addComponent(cmbKelas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblRoleInfo))
+                .addContainerGap(6, Short.MAX_VALUE))
+        );
+
+        lblJudul.setText("Judul Tugas:");
+
+        txtJudul.setColumns(30);
+
+        lblBatas.setText("Batas Kumpul:");
+
+        txtBatasKumpul.setColumns(20);
+
+        lblDeskripsi.setText("Deskripsi:");
+
+        txaDeskripsi.setColumns(40);
+        txaDeskripsi.setLineWrap(true);
+        txaDeskripsi.setRows(3);
+        txaDeskripsi.setWrapStyleWord(true);
+        scrollDeskripsi.setViewportView(txaDeskripsi);
+
+        btnTambah.setText("Tambah");
+
+        btnUbah.setText("Ubah");
+
+        btnHapus.setText("Hapus");
+
+        btnBersihkan.setText("Bersihkan");
+
+        javax.swing.GroupLayout pnlFormLayout = new javax.swing.GroupLayout(pnlForm);
+        pnlForm.setLayout(pnlFormLayout);
+        pnlFormLayout.setHorizontalGroup(
+            pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFormLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlFormLayout.createSequentialGroup()
+                        .addComponent(lblJudul)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtJudul))
+                    .addGroup(pnlFormLayout.createSequentialGroup()
+                        .addComponent(lblBatas)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtBatasKumpul))
+                    .addGroup(pnlFormLayout.createSequentialGroup()
+                        .addComponent(lblDeskripsi)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(scrollDeskripsi))
+                    .addGroup(pnlFormLayout.createSequentialGroup()
+                        .addComponent(btnTambah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUbah)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHapus)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBersihkan)))
+                .addGap(8, 8, 8))
+        );
+        pnlFormLayout.setVerticalGroup(
+            pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlFormLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblJudul)
+                    .addComponent(txtJudul, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblBatas)
+                    .addComponent(txtBatasKumpul, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblDeskripsi)
+                    .addComponent(scrollDeskripsi, javax.swing.GroupLayout.DEFAULT_SIZE, 80, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlFormLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnTambah)
+                    .addComponent(btnUbah)
+                    .addComponent(btnHapus)
+                    .addComponent(btnBersihkan))
+                .addGap(8, 8, 8))
+        );
+
+        tblTugas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Judul", "Batas Kumpul", "Dibuat"
+            }
+        ));
+        scrollTugas.setViewportView(tblTugas);
+
+        tblPeserta.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "NIM", "Nama", "Status"
+            }
+        ));
+        scrollPeserta.setViewportView(tblPeserta);
+
+        javax.swing.GroupLayout panelTabTugasLayout = new javax.swing.GroupLayout(panelTabTugas);
+        panelTabTugas.setLayout(panelTabTugasLayout);
+        panelTabTugasLayout.setHorizontalGroup(
+            panelTabTugasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelTabTugasLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(panelTabTugasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlForm, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(panelTabTugasLayout.createSequentialGroup()
+                        .addComponent(scrollTugas)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(scrollPeserta)))
+                .addGap(8, 8, 8))
+        );
+        panelTabTugasLayout.setVerticalGroup(
+            panelTabTugasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelTabTugasLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(pnlForm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(panelTabTugasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrollTugas, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
+                    .addComponent(scrollPeserta, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE))
+                .addGap(8, 8, 8))
+        );
+
+        tabs.addTab("1. Kelola Tugas & Peserta Kelas", panelTabTugas);
+
+        tblPengumpulan.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "NIM", "Nama", "Waktu Kumpul", "Status", "Nilai", "Jawaban"
+            }
+        ));
+        scrollPengumpulan.setViewportView(tblPengumpulan);
+
+        lblNilai.setText("Nilai Tugas (0 - 100):");
+
+        txtNilaiTugas.setColumns(10);
+
+        btnBeriNilai.setText("Simpan Nilai");
+
+        tblBelumKumpul.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "NIM", "Nama"
+            }
+        ));
+        scrollBelum.setViewportView(tblBelumKumpul);
+
+        javax.swing.GroupLayout panelTabPengumpulanLayout = new javax.swing.GroupLayout(panelTabPengumpulan);
+        panelTabPengumpulan.setLayout(panelTabPengumpulanLayout);
+        panelTabPengumpulanLayout.setHorizontalGroup(
+            panelTabPengumpulanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelTabPengumpulanLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(panelTabPengumpulanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrollPengumpulan)
+                    .addGroup(panelTabPengumpulanLayout.createSequentialGroup()
+                        .addComponent(lblNilai)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtNilaiTugas, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBeriNilai))
+                    .addComponent(scrollBelum))
+                .addGap(8, 8, 8))
+        );
+        panelTabPengumpulanLayout.setVerticalGroup(
+            panelTabPengumpulanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelTabPengumpulanLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(scrollPengumpulan, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(panelTabPengumpulanLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblNilai)
+                    .addComponent(txtNilaiTugas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBeriNilai))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrollBelum, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE)
+                .addGap(8, 8, 8))
+        );
+
+        tabs.addTab("2. Pengumpulan & Nilai Tugas", panelTabPengumpulan);
+
+        lblStatus.setText("Siap.");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlTop, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(tabs)
+                    .addComponent(lblStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(12, 12, 12))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(pnlTop, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(tabs, javax.swing.GroupLayout.DEFAULT_SIZE, 420, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblStatus)
+                .addGap(12, 12, 12))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBeriNilai;
+    private javax.swing.JButton btnBersihkan;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnTambah;
+    private javax.swing.JButton btnUbah;
+    private javax.swing.JComboBox cmbKelas;
+    private javax.swing.JLabel lblBatas;
+    private javax.swing.JLabel lblDeskripsi;
+    private javax.swing.JLabel lblJudul;
+    private javax.swing.JLabel lblKelas;
+    private javax.swing.JLabel lblNilai;
+    private javax.swing.JLabel lblRoleInfo;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JPanel panelTabPengumpulan;
+    private javax.swing.JPanel panelTabTugas;
+    private javax.swing.JPanel pnlForm;
+    private javax.swing.JPanel pnlTop;
+    private javax.swing.JScrollPane scrollBelum;
+    private javax.swing.JScrollPane scrollDeskripsi;
+    private javax.swing.JScrollPane scrollPengumpulan;
+    private javax.swing.JScrollPane scrollPeserta;
+    private javax.swing.JScrollPane scrollTugas;
+    private javax.swing.JTabbedPane tabs;
+    private javax.swing.JTable tblBelumKumpul;
+    private javax.swing.JTable tblPengumpulan;
+    private javax.swing.JTable tblPeserta;
+    private javax.swing.JTable tblTugas;
+    private javax.swing.JTextArea txaDeskripsi;
+    private javax.swing.JTextField txtBatasKumpul;
+    private javax.swing.JTextField txtJudul;
+    private javax.swing.JTextField txtNilaiTugas;
+    // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
     }
 }

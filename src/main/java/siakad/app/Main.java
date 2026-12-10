@@ -4,6 +4,7 @@ import java.sql.Connection;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import siakad.db.DatabaseConnection;
+import siakad.util.UiTheme;
 import siakad.view.LoginFrame;
 
 public class Main {
@@ -12,6 +13,8 @@ public class Main {
     }
 
     public static void main(String[] args) {
+        UiTheme.installDefaults();
+
         try (Connection conn = DatabaseConnection.getConnection()) {
 
         } catch (Exception e) {

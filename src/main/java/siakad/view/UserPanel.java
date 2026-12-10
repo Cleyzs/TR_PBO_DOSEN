@@ -19,6 +19,7 @@ public class UserPanel extends javax.swing.JPanel {
         initComponents();
 
         setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        siakad.util.UiTheme.wrapLabel(lblPetunjuk, 560);
 
         tableModel = new DefaultTableModel(
                 new Object[]{"ID", "Username", "Role", "NIM", "Kode Dosen"}, 0) {
@@ -332,4 +333,10 @@ public class UserPanel extends javax.swing.JPanel {
     private javax.swing.JTextField txtId;
     private javax.swing.JTextField txtUsername;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
+    }
 }

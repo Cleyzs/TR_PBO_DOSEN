@@ -14,6 +14,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import siakad.util.Session;
+import siakad.util.UiTheme;
 
 public class MainFrame extends javax.swing.JFrame {
 
@@ -22,6 +23,7 @@ public class MainFrame extends javax.swing.JFrame {
     private final Set<String> opened = new LinkedHashSet<>();
 
     public MainFrame() {
+        UiTheme.installDefaults();
         initComponents();
 
         setTitle("SIAKAD - " + Session.getUsername() + " (" + Session.getRole() + ")");
@@ -30,6 +32,7 @@ public class MainFrame extends javax.swing.JFrame {
         setLocationRelativeTo(null);
 
         contentPanel.setLayout(cardLayout);
+        contentPanel.setBackground(UiTheme.BG);
         contentPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         contentPanel.add(buatBeranda(), "beranda");
 
@@ -65,29 +68,34 @@ public class MainFrame extends javax.swing.JFrame {
     }
 
     private void isiPanelMenu() {
-        panelMenu.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        panelMenu.setBackground(UiTheme.HEADER_BG);
+        panelMenu.setBorder(BorderFactory.createEmptyBorder(16, 0, 16, 0));
         panelMenu.setPreferredSize(new Dimension(190, 0));
 
-        JLabel lblJudul = new JLabel("Menu");
-        lblJudul.setFont(lblJudul.getFont().deriveFont(Font.BOLD, 14f));
+        JLabel lblJudul = new JLabel("  SIAKAD");
+        lblJudul.setForeground(java.awt.Color.WHITE);
+        lblJudul.setFont(lblJudul.getFont().deriveFont(Font.BOLD, 16f));
         lblJudul.setAlignmentX(LEFT_ALIGNMENT);
         panelMenu.add(lblJudul);
-        panelMenu.add(Box.createVerticalStrut(10));
+        panelMenu.add(Box.createVerticalStrut(18));
 
         for (String nama : menuMap.keySet()) {
             JButton btnMenu = new JButton(nama);
+            UiTheme.sidebarButton(btnMenu);
             btnMenu.setAlignmentX(LEFT_ALIGNMENT);
-            btnMenu.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
+            btnMenu.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
             btnMenu.addActionListener(e -> tampilkan(nama));
             panelMenu.add(btnMenu);
-            panelMenu.add(Box.createVerticalStrut(4));
+            panelMenu.add(Box.createVerticalStrut(2));
         }
 
         panelMenu.add(Box.createVerticalGlue());
 
         JButton btnLogout = new JButton("Logout");
+        UiTheme.sidebarButton(btnLogout);
+        btnLogout.setForeground(new java.awt.Color(0xFCA5A5));
         btnLogout.setAlignmentX(LEFT_ALIGNMENT);
-        btnLogout.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
+        btnLogout.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
         btnLogout.addActionListener(e -> logout());
         panelMenu.add(btnLogout);
     }
@@ -98,7 +106,9 @@ public class MainFrame extends javax.swing.JFrame {
             if (supplier == null) {
                 return;
             }
-            contentPanel.add(supplier.get(), nama);
+            javax.swing.JPanel panel = supplier.get();
+            UiTheme.applyTheme(panel);
+            contentPanel.add(panel, nama);
             opened.add(nama);
         }
         cardLayout.show(contentPanel, nama);

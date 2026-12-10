@@ -58,6 +58,12 @@ public class NilaiViewModel extends BaseViewModel {
             setMessage("Pilih kelas dan peserta terlebih dahulu.", true);
             return false;
         }
+        String nilai = nilaiHuruf == null ? "" : nilaiHuruf.trim().toUpperCase();
+        if (!nilai.isEmpty() && !daftarNilaiValid().contains(nilai)) {
+            setMessage("Nilai harus salah satu dari: " + String.join(", ", daftarNilaiValid())
+                    + ", atau dikosongkan.", true);
+            return false;
+        }
         try {
             int krs = Integer.parseInt(krsId.trim());
             int kelas = Integer.parseInt(kelasId.trim());
@@ -68,7 +74,7 @@ public class NilaiViewModel extends BaseViewModel {
                     return false;
                 }
             }
-            int n = dao.updateNilai(krs, kelas, nilaiHuruf);
+            int n = dao.updateNilai(krs, kelas, nilai.isEmpty() ? null : nilai);
             if (n == 0) {
                 setMessage("Peserta tidak ditemukan di kelas ini.", true);
                 return false;
@@ -82,5 +88,20 @@ public class NilaiViewModel extends BaseViewModel {
             setMessage(DialogUtil.translateSql(e, ""), true);
         }
         return false;
+    }
+
+    /** Daftar nilai huruf yang sah menurut tabel skala_nilai. */
+    private List<String> daftarNilaiValid() {
+        List<String> daftar = new ArrayList<>();
+        for (ComboItem item : getSkalaOptions()) {
+            String id = item.getId();
+            if (id != null && !id.trim().isEmpty()) {
+                daftar.add(id.trim().toUpperCase());
+            }
+        }
+        if (daftar.isEmpty()) {
+            daftar.addAll(java.util.Arrays.asList("A", "AB", "B", "BC", "C", "D", "E"));
+        }
+        return daftar;
     }
 }

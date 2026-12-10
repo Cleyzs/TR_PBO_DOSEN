@@ -44,6 +44,16 @@ public class PortalMahasiswaPanel extends javax.swing.JPanel {
         btnKumpulkan.addActionListener(e ->
                 vm.kumpulkan(txtIdTugas.getText(), txaJawaban.getText()));
 
+        tblTugas.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                int baris = tblTugas.getSelectedRow();
+                if (baris >= 0 && baris < modelTugas.getRowCount()) {
+                    Object id = modelTugas.getValueAt(baris, 0);
+                    txtIdTugas.setText(id == null ? "" : id.toString());
+                }
+            }
+        });
+
         vm.addPropertyChangeListener(evt -> {
             if ("kst".equals(evt.getPropertyName())) {
                 refreshKst();
@@ -269,4 +279,10 @@ public class PortalMahasiswaPanel extends javax.swing.JPanel {
     private javax.swing.JTextArea txaJawaban;
     private javax.swing.JTextField txtIdTugas;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
+    }
 }

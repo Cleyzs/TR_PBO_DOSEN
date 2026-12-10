@@ -52,6 +52,10 @@ public class PortalMahasiswaViewModel extends BaseViewModel {
     }
 
     public boolean kumpulkan(String tugasIdText, String jawaban) {
+        if (tugasIdText == null || tugasIdText.trim().isEmpty()) {
+            setMessage("Pilih tugas yang akan dikumpulkan terlebih dahulu.", true);
+            return false;
+        }
         try {
             Validator.requireNotBlank("Jawaban", jawaban);
             int tugasId = Validator.parseInt("ID tugas", tugasIdText);

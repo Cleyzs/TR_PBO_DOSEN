@@ -277,4 +277,10 @@ public class PeriodePanel extends javax.swing.JPanel {
     private javax.swing.JTextField txtRegSelesai;
     private javax.swing.JTextField txtTahunAjaran;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        siakad.util.UiTheme.applyTheme(this);
+    }
 }
