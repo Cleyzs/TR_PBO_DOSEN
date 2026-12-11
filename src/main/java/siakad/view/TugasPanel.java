@@ -17,6 +17,8 @@ public class TugasPanel extends javax.swing.JPanel {
 
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private final TugasViewModel vm = new TugasViewModel();
+    /** True saat panel memilih baris pertama secara otomatis (bukan oleh pengguna). */
+    private boolean pilihOtomatis;
 
     private DefaultTableModel tugasModel;
     private DefaultTableModel pesertaModel;
@@ -57,11 +59,7 @@ public class TugasPanel extends javax.swing.JPanel {
         UiTheme.statusChip(lblStatus, "Siap.");
 
         lblRoleInfo.setFont(lblRoleInfo.getFont().deriveFont(Font.ITALIC));
-        if ("dosen".equalsIgnoreCase(Session.getRole())) {
-            lblRoleInfo.setText("(Mode Dosen: " + Session.getKodeDosen() + ")");
-        } else {
-            lblRoleInfo.setText("(Mode Admin: Semua Kelas)");
-        }
+        perbaruiInfoPeserta();
 
         tugasModel = new DefaultTableModel(new String[]{"ID", "Judul", "Batas Kumpul", "Dibuat"}, 0) {
             @Override
@@ -111,6 +109,15 @@ public class TugasPanel extends javax.swing.JPanel {
         });
 
         btnTambah.addActionListener(e -> {
+            // Peringatan ramah bila kelas belum punya peserta: tugas tidak akan
+            // terlihat oleh mahasiswa mana pun hingga ada yang mengambil kelas ini.
+            if (vm.getPeserta().isEmpty()) {
+                if (!DialogUtil.confirm(this,
+                        "Kelas ini belum memiliki peserta, sehingga tugas ini tidak akan "
+                                + "terlihat oleh mahasiswa. Tetap simpan tugas?")) {
+                    return;
+                }
+            }
             if (vm.save(txtJudul.getText(), txaDeskripsi.getText(), txtBatasKumpul.getText())) {
                 bersihkanForm();
             }
@@ -145,9 +152,15 @@ public class TugasPanel extends javax.swing.JPanel {
                 int row = tblTugas.getSelectedRow();
                 if (row >= 0 && row < vm.getItems().size()) {
                     Tugas t = vm.getItems().get(row);
-                    txtJudul.setText(t.getJudul());
-                    txaDeskripsi.setText(t.getDeskripsi());
-                    txtBatasKumpul.setText(t.getBatasKumpul() != null ? t.getBatasKumpul().format(FMT) : "");
+                    // Saat pemilihan otomatis (panel baru dibuka) form TIDAK
+                    // diisi, supaya tombol Tambah tidak tanpa sengaja
+                    // menyimpan duplikat tugas yang sedang terpilih.
+                    if (!pilihOtomatis) {
+                        txtJudul.setText(t.getJudul());
+                        txaDeskripsi.setText(t.getDeskripsi());
+                        txtBatasKumpul.setText(t.getBatasKumpul() != null
+                                ? t.getBatasKumpul().format(FMT) : "");
+                    }
                     vm.loadPengumpulan(String.valueOf(t.getTugasId()));
                 }
             }
@@ -181,6 +194,25 @@ public class TugasPanel extends javax.swing.JPanel {
         tblTugas.clearSelection();
     }
 
+    /**
+     * Memperbarui label info di header agar selalu menampilkan mode aktif dan
+     * jumlah peserta dari kelas yang sedang dipilih. Bila kelas kosong, label
+     * ikut mengingatkan bahwa tugas tidak akan terlihat mahasiswa.
+     */
+    private void perbaruiInfoPeserta() {
+        String mode = "dosen".equalsIgnoreCase(Session.getRole())
+                ? "Mode Dosen: " + Session.getKodeDosen()
+                : "Mode Admin: Semua Kelas";
+        int n = vm.getPeserta().size();
+        String info = mode + "  |  Peserta: " + n
+                + (n == 0 ? " (kelas kosong)" : "");
+        lblRoleInfo.setText(info);
+        lblRoleInfo.setToolTipText(n == 0
+                ? "Kelas ini belum memiliki peserta. Tugas yang disimpan tidak akan "
+                        + "terlihat oleh mahasiswa sampai ada yang mengambil kelas ini."
+                : "Jumlah mahasiswa yang mengambil kelas terpilih.");
+    }
+
     private void bindViewModel() {
         vm.addPropertyChangeListener(evt -> {
             switch (evt.getPropertyName()) {
@@ -200,12 +232,23 @@ public class TugasPanel extends javax.swing.JPanel {
                             t.getTglDibuat() != null ? t.getTglDibuat().format(FMT) : "-"
                         });
                     }
+                    // Pilih tugas pertama supaya tabel pengumpulan dan daftar
+                    // belum mengumpulkan langsung terisi saat panel dibuka.
+                    if (tugasModel.getRowCount() > 0 && tblTugas.getSelectedRow() < 0) {
+                        pilihOtomatis = true;
+                        try {
+                            tblTugas.setRowSelectionInterval(0, 0);
+                        } finally {
+                            pilihOtomatis = false;
+                        }
+                    }
                     break;
                 case "peserta":
                     pesertaModel.setRowCount(0);
                     for (String[] p : vm.getPeserta()) {
                         pesertaModel.addRow(p);
                     }
+                    perbaruiInfoPeserta();
                     break;
                 case "pengumpulan":
                     pengumpulanModel.setRowCount(0);

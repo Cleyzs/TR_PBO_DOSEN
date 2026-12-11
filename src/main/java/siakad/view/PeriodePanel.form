@@ -19,30 +19,33 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="lblId" min="-2" max="-2" attributes="0"/>
-                  <Component id="txtId" min="-2" pref="90" max="-2" attributes="0"/>
-                  <Component id="lblTahunAjaran" min="-2" max="-2" attributes="0"/>
                   <Component id="txtTahunAjaran" min="-2" pref="320" max="32767" attributes="0"/>
-                  <Component id="lblSemester" min="-2" max="-2" attributes="0"/>
-                  <Component id="cmbSemester" min="-2" pref="320" max="-2" attributes="0"/>
-                  <Component id="lblRegMulai" min="-2" max="-2" attributes="0"/>
-                  <Component id="txtRegMulai" min="-2" pref="320" max="-2" attributes="0"/>
-                  <Component id="lblRegSelesai" min="-2" max="-2" attributes="0"/>
-                  <Component id="txtRegSelesai" min="-2" pref="320" max="-2" attributes="0"/>
-                  <Component id="lblPetunjuk" min="-2" max="-2" attributes="0"/>
+                  <Component id="scrollData" min="-2" pref="520" max="32767" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Component id="lblId" min="-2" max="-2" attributes="0"/>
+                      <Component id="txtId" min="-2" pref="90" max="-2" attributes="0"/>
+                      <Component id="lblTahunAjaran" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblSemester" min="-2" max="-2" attributes="0"/>
+                      <Component id="cmbSemester" min="-2" pref="320" max="-2" attributes="0"/>
+                      <Component id="lblRegMulai" min="-2" max="-2" attributes="0"/>
+                      <Component id="txtRegMulai" min="-2" pref="320" max="-2" attributes="0"/>
+                      <Component id="lblRegSelesai" min="-2" max="-2" attributes="0"/>
+                      <Component id="txtRegSelesai" min="-2" pref="320" max="-2" attributes="0"/>
+                      <Component id="lblPetunjuk" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
+                  </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="btnJadikanAktif" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                   </Group>
-                  <Component id="scrollData" min="-2" pref="520" max="32767" attributes="0"/>
-                  <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace pref="8" max="32767" attributes="0"/>
           </Group>
@@ -53,41 +56,37 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
               <Component id="lblId" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="txtId" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblTahunAjaran" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="txtTahunAjaran" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblSemester" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="cmbSemester" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblRegMulai" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="txtRegMulai" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblRegSelesai" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="txtRegSelesai" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblPetunjuk" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Group type="102" alignment="0" attributes="0">
-                  <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnJadikanAktif" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="btnTambah" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnUbah" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnHapus" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnJadikanAktif" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnBersihkan" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="128" max="-2" attributes="0"/>
               <Component id="scrollData" min="-2" pref="200" max="32767" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
               <EmptySpace pref="8" max="32767" attributes="0"/>
           </Group>

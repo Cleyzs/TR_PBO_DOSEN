@@ -111,7 +111,7 @@ public class DosenPanel extends javax.swing.JPanel {
         lblNama = new javax.swing.JLabel();
         txtNama = new javax.swing.JTextField();
         lblTipe = new javax.swing.JLabel();
-        cmbTipe = new javax.swing.JComboBox<>();
+        cmbTipe = new javax.swing.JComboBox();
         btnTambah = new javax.swing.JButton();
         btnUbah = new javax.swing.JButton();
         btnHapus = new javax.swing.JButton();
@@ -130,7 +130,7 @@ public class DosenPanel extends javax.swing.JPanel {
 
         lblTipe.setText("Tipe");
 
-        cmbTipe.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "dosen", "asisten" }));
+        cmbTipe.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "dosen", "asisten" }));
 
         btnTambah.setText("Tambah");
 
@@ -159,12 +159,15 @@ public class DosenPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(8, 8, 8)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblKodeDosen)
-                    .addComponent(txtKodeDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNama)
-                    .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblTipe)
-                    .addComponent(cmbTipe, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, 320, Short.MAX_VALUE)
+                    .addComponent(scrollData, javax.swing.GroupLayout.PREFERRED_SIZE, 480, Short.MAX_VALUE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(lblKodeDosen)
+                        .addComponent(txtKodeDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblNama)
+                        .addComponent(lblTipe)
+                        .addComponent(cmbTipe, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblStatus))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(btnTambah)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -172,10 +175,9 @@ public class DosenPanel extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnHapus)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnBersihkan))
-                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
-                    .addComponent(lblStatus))
-                .addGap(8, 8, 8))
+                        .addComponent(btnBersihkan)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -198,11 +200,11 @@ public class DosenPanel extends javax.swing.JPanel {
                     .addComponent(btnUbah)
                     .addComponent(btnHapus)
                     .addComponent(btnBersihkan))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 260, Short.MAX_VALUE)
+                .addGap(99, 99, 99)
+                .addComponent(scrollData, javax.swing.GroupLayout.PREFERRED_SIZE, 260, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblStatus)
-                .addGap(8, 8, 8))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 

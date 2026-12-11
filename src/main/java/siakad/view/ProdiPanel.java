@@ -125,7 +125,7 @@ public class ProdiPanel extends javax.swing.JPanel {
         lblNamaProdi = new javax.swing.JLabel();
         txtNamaProdi = new javax.swing.JTextField();
         lblFakultas = new javax.swing.JLabel();
-        cmbFakultas = new javax.swing.JComboBox<>();
+        cmbFakultas = new javax.swing.JComboBox();
         btnTambah = new javax.swing.JButton();
         btnUbah = new javax.swing.JButton();
         btnHapus = new javax.swing.JButton();
@@ -172,12 +172,15 @@ public class ProdiPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(8, 8, 8)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblId)
-                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNamaProdi)
-                    .addComponent(txtNamaProdi, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblFakultas)
-                    .addComponent(cmbFakultas, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtNamaProdi, javax.swing.GroupLayout.PREFERRED_SIZE, 320, Short.MAX_VALUE)
+                    .addComponent(cmbFakultas, javax.swing.GroupLayout.PREFERRED_SIZE, 320, Short.MAX_VALUE)
+                    .addComponent(scrollData, javax.swing.GroupLayout.PREFERRED_SIZE, 480, Short.MAX_VALUE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(lblId)
+                        .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblNamaProdi)
+                        .addComponent(lblFakultas)
+                        .addComponent(lblStatus))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(btnTambah)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -185,10 +188,9 @@ public class ProdiPanel extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnHapus)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnBersihkan))
-                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
-                    .addComponent(lblStatus))
-                .addGap(8, 8, 8))
+                        .addComponent(btnBersihkan)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -211,11 +213,11 @@ public class ProdiPanel extends javax.swing.JPanel {
                     .addComponent(btnUbah)
                     .addComponent(btnHapus)
                     .addComponent(btnBersihkan))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 240, Short.MAX_VALUE)
+                .addGap(99, 99, 99)
+                .addComponent(scrollData, javax.swing.GroupLayout.PREFERRED_SIZE, 240, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblStatus)
-                .addGap(8, 8, 8))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 

@@ -4,9 +4,7 @@ import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.Supplier;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -20,7 +18,6 @@ public class MainFrame extends javax.swing.JFrame {
 
     private final CardLayout cardLayout = new CardLayout();
     private final Map<String, Supplier<javax.swing.JPanel>> menuMap = new LinkedHashMap<>();
-    private final Set<String> opened = new LinkedHashSet<>();
 
     public MainFrame() {
         UiTheme.installDefaults();
@@ -101,16 +98,24 @@ public class MainFrame extends javax.swing.JFrame {
     }
 
     private void tampilkan(String nama) {
-        if (!opened.contains(nama)) {
-            Supplier<javax.swing.JPanel> supplier = menuMap.get(nama);
-            if (supplier == null) {
-                return;
-            }
-            javax.swing.JPanel panel = supplier.get();
-            UiTheme.applyTheme(panel);
-            contentPanel.add(panel, nama);
-            opened.add(nama);
+        Supplier<javax.swing.JPanel> supplier = menuMap.get(nama);
+        if (supplier == null) {
+            cardLayout.show(contentPanel, "beranda");
+            return;
         }
+        // Panel dibuat ulang setiap kali menunya dibuka supaya data selalu
+        // segar dari database (mis. fakultas baru langsung muncul di combo
+        // Prodi tanpa perlu restart aplikasi).
+        for (java.awt.Component c : contentPanel.getComponents()) {
+            if (nama.equals(c.getName())) {
+                contentPanel.remove(c);
+                break;
+            }
+        }
+        javax.swing.JPanel panel = supplier.get();
+        panel.setName(nama);
+        UiTheme.applyTheme(panel);
+        contentPanel.add(panel, nama);
         cardLayout.show(contentPanel, nama);
     }
 

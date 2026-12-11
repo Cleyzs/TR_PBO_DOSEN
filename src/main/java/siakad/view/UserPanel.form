@@ -19,32 +19,34 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="lblId" min="-2" max="-2" attributes="0"/>
-                  <Component id="txtId" min="-2" pref="90" max="-2" attributes="0"/>
-                  <Component id="lblUsername" min="-2" max="-2" attributes="0"/>
                   <Component id="txtUsername" min="-2" pref="320" max="32767" attributes="0"/>
-                  <Component id="lblPassword" min="-2" max="-2" attributes="0"/>
                   <Component id="pwdPassword" min="-2" pref="320" max="32767" attributes="0"/>
-                  <Component id="lblRole" min="-2" max="-2" attributes="0"/>
-                  <Component id="cmbRole" min="-2" pref="320" max="-2" attributes="0"/>
-                  <Component id="lblNim" min="-2" max="-2" attributes="0"/>
-                  <Component id="cmbNim" min="-2" pref="320" max="-2" attributes="0"/>
-                  <Component id="lblKodeDosen" min="-2" max="-2" attributes="0"/>
-                  <Component id="cmbKodeDosen" min="-2" pref="320" max="-2" attributes="0"/>
-                  <Component id="lblPetunjuk" min="-2" max="-2" attributes="0"/>
-                  <Group type="102" alignment="0" attributes="0">
-                      <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
-                      <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
-                      <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
-                      <Component id="btnResetPassword" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
-                      <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
-                  </Group>
                   <Component id="scrollData" min="-2" pref="560" max="32767" attributes="0"/>
-                  <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Component id="lblId" min="-2" max="-2" attributes="0"/>
+                      <Component id="txtId" min="-2" pref="90" max="-2" attributes="0"/>
+                      <Component id="lblUsername" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblPassword" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblRole" min="-2" max="-2" attributes="0"/>
+                      <Component id="cmbRole" min="-2" pref="320" max="-2" attributes="0"/>
+                      <Component id="lblNim" min="-2" max="-2" attributes="0"/>
+                      <Component id="cmbNim" min="-2" pref="320" max="-2" attributes="0"/>
+                      <Component id="lblKodeDosen" min="-2" max="-2" attributes="0"/>
+                      <Component id="cmbKodeDosen" min="-2" pref="320" max="-2" attributes="0"/>
+                      <Component id="lblPetunjuk" min="-2" max="-2" attributes="0"/>
+                      <Group type="102" alignment="0" attributes="0">
+                          <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="btnResetPassword" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
+                  </Group>
               </Group>
               <EmptySpace pref="8" max="32767" attributes="0"/>
           </Group>
@@ -55,45 +57,41 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
               <Component id="lblId" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="txtId" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblUsername" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="txtUsername" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblPassword" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="pwdPassword" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblRole" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="cmbRole" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblNim" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="cmbNim" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblKodeDosen" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="cmbKodeDosen" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblPetunjuk" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Group type="102" alignment="0" attributes="0">
-                  <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnResetPassword" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="btnTambah" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnUbah" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnHapus" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnResetPassword" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnBersihkan" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="128" max="-2" attributes="0"/>
               <Component id="scrollData" min="-2" pref="160" max="32767" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
               <EmptySpace pref="8" max="32767" attributes="0"/>
           </Group>
@@ -153,13 +151,15 @@
         <Property name="text" type="java.lang.String" value="NIM"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="cmbNim"/>
+    <Component class="javax.swing.JComboBox" name="cmbNim">
+    </Component>
     <Component class="javax.swing.JLabel" name="lblKodeDosen">
       <Properties>
         <Property name="text" type="java.lang.String" value="Kode Dosen"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="cmbKodeDosen"/>
+    <Component class="javax.swing.JComboBox" name="cmbKodeDosen">
+    </Component>
     <Component class="javax.swing.JLabel" name="lblPetunjuk">
       <Properties>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">

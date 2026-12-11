@@ -171,11 +171,11 @@ public class UserPanel extends javax.swing.JPanel {
         lblPassword = new javax.swing.JLabel();
         pwdPassword = new javax.swing.JPasswordField();
         lblRole = new javax.swing.JLabel();
-        cmbRole = new javax.swing.JComboBox<>();
+        cmbRole = new javax.swing.JComboBox();
         lblNim = new javax.swing.JLabel();
-        cmbNim = new javax.swing.JComboBox<>();
+        cmbNim = new javax.swing.JComboBox();
         lblKodeDosen = new javax.swing.JLabel();
-        cmbKodeDosen = new javax.swing.JComboBox<>();
+        cmbKodeDosen = new javax.swing.JComboBox();
         lblPetunjuk = new javax.swing.JLabel();
         btnTambah = new javax.swing.JButton();
         btnUbah = new javax.swing.JButton();
@@ -201,7 +201,7 @@ public class UserPanel extends javax.swing.JPanel {
 
         lblRole.setText("Role");
 
-        cmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "admin", "dosen", "mahasiswa" }));
+        cmbRole.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "admin", "dosen", "mahasiswa" }));
 
         lblNim.setText("NIM");
 
@@ -239,32 +239,33 @@ public class UserPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(8, 8, 8)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblId)
-                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblUsername)
-                    .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblPassword)
-                    .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblRole)
-                    .addComponent(cmbRole, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNim)
-                    .addComponent(cmbNim, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblKodeDosen)
-                    .addComponent(cmbKodeDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblPetunjuk)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnTambah)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnUbah)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnHapus)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnResetPassword)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnBersihkan))
-                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 560, Short.MAX_VALUE)
-                    .addComponent(lblStatus))
-                .addGap(8, 8, 8))
+                    .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 320, Short.MAX_VALUE)
+                    .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 320, Short.MAX_VALUE)
+                    .addComponent(scrollData, javax.swing.GroupLayout.PREFERRED_SIZE, 560, Short.MAX_VALUE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(lblId)
+                        .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblUsername)
+                        .addComponent(lblPassword)
+                        .addComponent(lblRole)
+                        .addComponent(cmbRole, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblNim)
+                        .addComponent(cmbNim, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblKodeDosen)
+                        .addComponent(cmbKodeDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblPetunjuk)
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(btnTambah)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(btnUbah)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(btnHapus)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(btnResetPassword)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(btnBersihkan))
+                        .addComponent(lblStatus)))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -302,11 +303,11 @@ public class UserPanel extends javax.swing.JPanel {
                     .addComponent(btnHapus)
                     .addComponent(btnResetPassword)
                     .addComponent(btnBersihkan))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
+                .addGap(128, 128, 128)
+                .addComponent(scrollData, javax.swing.GroupLayout.PREFERRED_SIZE, 160, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblStatus)
-                .addGap(8, 8, 8))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 

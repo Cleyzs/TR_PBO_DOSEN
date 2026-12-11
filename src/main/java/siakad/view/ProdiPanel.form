@@ -19,23 +19,26 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="lblId" min="-2" max="-2" attributes="0"/>
-                  <Component id="txtId" min="-2" pref="90" max="-2" attributes="0"/>
-                  <Component id="lblNamaProdi" min="-2" max="-2" attributes="0"/>
                   <Component id="txtNamaProdi" min="-2" pref="320" max="32767" attributes="0"/>
-                  <Component id="lblFakultas" min="-2" max="-2" attributes="0"/>
                   <Component id="cmbFakultas" min="-2" pref="320" max="32767" attributes="0"/>
+                  <Component id="scrollData" min="-2" pref="480" max="32767" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Component id="lblId" min="-2" max="-2" attributes="0"/>
+                      <Component id="txtId" min="-2" pref="90" max="-2" attributes="0"/>
+                      <Component id="lblNamaProdi" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblFakultas" min="-2" max="-2" attributes="0"/>
+                      <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
+                  </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="related" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                   </Group>
-                  <Component id="scrollData" min="-2" pref="480" max="32767" attributes="0"/>
-                  <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace pref="8" max="32767" attributes="0"/>
           </Group>
@@ -46,29 +49,26 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
               <Component id="lblId" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="txtId" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblNamaProdi" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="txtNamaProdi" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblFakultas" min="-2" max="-2" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="cmbFakultas" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Group type="102" alignment="0" attributes="0">
-                  <Component id="btnTambah" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnUbah" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="related" max="-2" attributes="0"/>
-                  <Component id="btnBersihkan" min="-2" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="btnTambah" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnUbah" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnHapus" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnBersihkan" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="99" max="-2" attributes="0"/>
               <Component id="scrollData" min="-2" pref="240" max="32767" attributes="0"/>
-              <EmptySpace type="related" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
               <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
               <EmptySpace pref="8" max="32767" attributes="0"/>
           </Group>
@@ -102,7 +102,8 @@
         <Property name="text" type="java.lang.String" value="Fakultas"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="cmbFakultas"/>
+    <Component class="javax.swing.JComboBox" name="cmbFakultas">
+    </Component>
     <Component class="javax.swing.JButton" name="btnTambah">
       <Properties>
         <Property name="text" type="java.lang.String" value="Tambah"/>

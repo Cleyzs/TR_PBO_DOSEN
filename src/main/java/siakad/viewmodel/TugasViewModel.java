@@ -50,13 +50,18 @@ public class TugasViewModel extends BaseViewModel {
             kelasId = Integer.parseInt(kelasIdText.trim());
             items = dao.findByKelas(kelasId);
             peserta = dao.findPeserta(kelasId);
-            firePropertyChange("items", null, items);
-            firePropertyChange("peserta", null, peserta);
 
+            // Reset daftar pengumpulan SEBELUM memancarkan event "items".
+            // Urutan ini penting: panel memilih tugas pertama saat event "items"
+            // tiba, dan pengumpulan tugas itu langsung dimuat. Kalau reset
+            // dilakukan setelahnya, hasil pemuatan tersebut ikut terhapus.
             selectedTugasId = -1;
             pengumpulan = new ArrayList<>();
             belumKumpul = new ArrayList<>();
+
             firePropertyChange("pengumpulan", null, pengumpulan);
+            firePropertyChange("items", null, items);
+            firePropertyChange("peserta", null, peserta);
         } catch (NumberFormatException e) {
             setMessage("ID kelas tidak valid.", true);
         } catch (SQLException e) {

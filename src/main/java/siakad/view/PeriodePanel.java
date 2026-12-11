@@ -123,7 +123,7 @@ public class PeriodePanel extends javax.swing.JPanel {
         lblTahunAjaran = new javax.swing.JLabel();
         txtTahunAjaran = new javax.swing.JTextField();
         lblSemester = new javax.swing.JLabel();
-        cmbSemester = new javax.swing.JComboBox<>();
+        cmbSemester = new javax.swing.JComboBox();
         lblRegMulai = new javax.swing.JLabel();
         txtRegMulai = new javax.swing.JTextField();
         lblRegSelesai = new javax.swing.JLabel();
@@ -149,7 +149,7 @@ public class PeriodePanel extends javax.swing.JPanel {
 
         lblSemester.setText("Semester");
 
-        cmbSemester.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3" }));
+        cmbSemester.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "1", "2", "3" }));
 
         lblRegMulai.setText("Reg Mulai");
 
@@ -191,17 +191,20 @@ public class PeriodePanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(8, 8, 8)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblId)
-                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblTahunAjaran)
-                    .addComponent(txtTahunAjaran, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblSemester)
-                    .addComponent(cmbSemester, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblRegMulai)
-                    .addComponent(txtRegMulai, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblRegSelesai)
-                    .addComponent(txtRegSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblPetunjuk)
+                    .addComponent(txtTahunAjaran, javax.swing.GroupLayout.PREFERRED_SIZE, 320, Short.MAX_VALUE)
+                    .addComponent(scrollData, javax.swing.GroupLayout.PREFERRED_SIZE, 520, Short.MAX_VALUE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(lblId)
+                        .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblTahunAjaran)
+                        .addComponent(lblSemester)
+                        .addComponent(cmbSemester, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblRegMulai)
+                        .addComponent(txtRegMulai, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblRegSelesai)
+                        .addComponent(txtRegSelesai, javax.swing.GroupLayout.PREFERRED_SIZE, 320, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblPetunjuk)
+                        .addComponent(lblStatus))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(btnTambah)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -211,10 +214,9 @@ public class PeriodePanel extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnJadikanAktif)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnBersihkan))
-                    .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE)
-                    .addComponent(lblStatus))
-                .addGap(8, 8, 8))
+                        .addComponent(btnBersihkan)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -248,11 +250,11 @@ public class PeriodePanel extends javax.swing.JPanel {
                     .addComponent(btnHapus)
                     .addComponent(btnJadikanAktif)
                     .addComponent(btnBersihkan))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(scrollData, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
+                .addGap(128, 128, 128)
+                .addComponent(scrollData, javax.swing.GroupLayout.PREFERRED_SIZE, 200, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblStatus)
-                .addGap(8, 8, 8))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 

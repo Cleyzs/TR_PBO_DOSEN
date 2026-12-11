@@ -65,6 +65,12 @@ public class PortalDosenPanel extends javax.swing.JPanel {
         });
 
         vm.load();
+
+        // Pilih baris pertama otomatis agar daftar peserta langsung terlihat
+        // saat panel dibuka (tidak perlu klik manual saat demo).
+        if (tblKelas.getRowCount() > 0) {
+            tblKelas.setRowSelectionInterval(0, 0);
+        }
     }
 
     private void tampilkanPesan() {
